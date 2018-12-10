@@ -12,14 +12,14 @@ python tauren_main.py -h
 
 # Tauren-MD configuration file
 
-The Tauren-MD configuration file is a JSON dictionary. It is composed of two main blocks (dictionaries):
+The Tauren-MD configuration file (`tauren_config.json`) is a JSON dictionary. It is composed of two main blocks (dictionaries):
 
 1. "Input Data"
 1. "Actions"
 
 ## Input Data
 
-The `"input_data"` dictionary inside the `config.json` file, contains the `PATHS` to the necessary input data. In the current version those are `trajectory` and `topology`, repectively, the path to the trajectory and topology files. These files should be as described by `openlib.load_traj()`:
+The `"input_data"` dictionary inside the `tauren_config.json` file, contains the `PATHS` to the necessary input data. In the current version those are `trajectory` and `topology`, repectively, the path to the trajectory and topology files. These files should be as described by `openlib.load_traj()`:
 
 ```
 - traj_file (str): trajectory file name (path)
@@ -52,7 +52,9 @@ with this configuration, Tauren-MD will (by order):
 1. reduce the trajectory in equidistant frames spaced by 10 frames
 1. export all frames from the reduced trajectory
 
-To inactivate an action you can either set the boolean flag to `false` or remove that entry from the `actions` dictionary, for example:
+# Add and remove actions
+
+To activate (add) or inactivate (remove) an action you can either set the boolean flag to `false` or remove that entry from the `actions` dictionary, for example:
 
 _this:_
 
@@ -73,6 +75,8 @@ _is equal to this:_
     }
 ```
 
-If a given action does not has additional option, an empty dictionary `{}` should be passed as second element of the configuration list, as is the case of `"remove_solvent": [true, {}]`.
+Also, when adding actions, REMEMBER to add the trailing comma `,` after the action command, EXCEPT for the last action - see the examples above.
 
-You can access the full list of actions and its options [here]().
+If a given action does not has additional options, an empty dictionary `{}` should be passed as second element of the configuration list, as is the case of `"remove_solvent": [true, {}]`.
+
+You can access the full list of actions and its options [here](https://github.com/joaomcteixeira/Tauren-MD/wiki/List-of-Actions).
