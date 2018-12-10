@@ -1,6 +1,6 @@
-Tauren-MD is built such that all its functionalities can be used without requiring any programming skills to the user.  
+Tauren-MD is built such that all its functionalities can be used without requiring any programming skills from the user.  
 
-The only necessary requirement is to configure the `config.json` file according to your preferences and run the `tauren_main.py` file.
+The only necessary requirement is to configure the `tauren_config.json` file according to your preferences and run the `tauren_main.py` file. See bellow how to do this.
 
 # tauren_main.py
 
@@ -8,6 +8,18 @@ To get help on how to run the `tauren_main.py` file simply run:
 
 ```
 python tauren_main.py -h
+
+positional arguments:
+  config                Tauren-MD configuration JSON file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -traj TRAJECTORY, --trajectory TRAJECTORY
+                        Trajectory file (('.xtc', '.nc', '.trr', '.h5',
+                        '.pdb', '.binpos', '.dcd'))
+  -top TOPOLOGY, --topology TOPOLOGY
+                        Topology file (('.pdb', '.cif'))
+
 ```
 
 # Tauren-MD configuration file
@@ -19,7 +31,7 @@ The Tauren-MD configuration file, [tauren_config.json](https://github.com/joaomc
 
 ## Input Data
 
-The `"input_data"` dictionary inside the `tauren_config.json` file, contains the `PATHS` to the necessary input data. In the current version those are `trajectory` and `topology`, repectively, the path to the trajectory and topology files. These files should be as described by `openlib.load_traj()`:
+The `"input_data"` dictionary inside the `tauren_config.json` file, contains the `PATHS` to the necessary input data. In the current version, those are `trajectory` and `topology` file paths. These files should be as described by `openlib.load_traj()`:
 
 ```
 - traj_file (str): trajectory file name (path)
@@ -34,9 +46,9 @@ If the input data is not provided in the JSON file, it should be provided via th
 
 ## Actions
 
-The `"actions"` dictionary contains all the _actions_ that will be performed by the Tauren-MD workflow BY ORDER `:-)`. 
+The `"actions"` dictionary contains all the _actions_ that will be performed SEQUENTIALLY by the Tauren-MD workflow `:-)`. 
 
-The `actions` dictionary `keys` are the name of the action to be perform, and each key's `value` is a list where the first element is a boolean (`true` or `false`) that specifies whether that action will be performed and the second element is a dictionary of the `kwargs` of the function that is associated with that action. For example:
+The `actions` dictionary `keys` are the name of the action to be perform, and each key's `value` is a list where, the first element is a boolean (`true` or `false`) that specifies whether that action will be performed and the second element is a dictionary of `kwargs` for the function that is associated with that action. For example:
 
 ```json
 "actions": {
@@ -46,13 +58,31 @@ The `actions` dictionary `keys` are the name of the action to be perform, and ea
     }
 ```
 
-with this configuration, Tauren-MD will (by order):
+with this configuration, Tauren-MD will sequentially perform:
 
 1. remove solvent molecules from trajectory
 1. reduce the trajectory in equidistant frames spaced by 10 frames
 1. export all frames from the reduced trajectory
 
-# Add and remove actions
+### Reorder actions
+
+Most importantly, you can reorder the actions by simple reordering the `actions` dictionary. For example:
+
+```json
+"actions": {
+    "reduce_equidistant": [true, {"step":10}],
+    "remove_solvent": [true, {}],
+    "frames2PDB": [true, {"frames": "all", "suffix":"_"}]
+    }
+```
+
+with this configuration, Tauren-MD will sequentially perform:
+
+1. reduce the trajectory in equidistant frames spaced by 10 frames
+1. remove solvent molecules from trajectory
+1. export all frames from the reduced trajectory
+
+### Add and remove actions
 
 To activate (add) or inactivate (remove) an action you can either set the boolean flag to `false` or remove that entry from the `actions` dictionary, for example:
 
