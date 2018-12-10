@@ -12,7 +12,7 @@ Transform actions, as the name says, are all those actions that somehow transfor
 | ------------- | ------------- | ------------- |
 | Reduce Equidistant | `"reduce_equidistant": [true, {"step":10}]`  | Reduces trajectory in equidistant frames separated by <step> frames. step (int): the number of steps between equidistant frames. Defaults to 1 |
 | Remove Solvent  | `"remove_solvent": [true, {}]` | Removes solvent from Trajectory |
-|Image Molecules | "try_mdtraj_image_molecules": [true, {"anchor_molecules": null, "other_molecules": null, "sorted_bonds": null, "make_whole": null}] | Performs MDTraj.Trajectory.image_molecules |
+|Image Molecules | `"try_mdtraj_image_molecules": [true, {"anchor_molecules": null, "other_molecules": null, "sorted_bonds": null, "make_whole": null}]` | Performs [MDTraj.Trajectory.image_molecules](http://mdtraj.org/development/api/generated/mdtraj.Trajectory.html#mdtraj.Trajectory.image_molecules) |
 
 # Export actions
 
@@ -20,4 +20,5 @@ Export actions, as the name says, are all those actions that relate to exporting
 
 | Name | config entry  | Second Header |
 | ------------- | ------------- | ------------- |
-| Frames2PDB | `"frames2PDB": [true, {"frames": "all", "suffix":"_"}]` | Extracts trajectory frames to PDB files using <sufix> name. <frames> (opt, str): frame or range of frames to extract (INCLUSIVE), examples: "0", "0:", ":500", "10:50", "1,40,65,100". Defaults to "all" -> extracts all frames |
+| Frames2PDB | `"frames2PDB": [true, {"frames": "all", "suffix":"_"}]` | Extracts trajectory frames to PDB files using _sufix_ name.  
+_frames_ (opt, str): frame or range of frames to extract (INCLUSIVE), examples: "0", "0:", ":500", "10:50", "1,40,65,100". Defaults to "all" -> extracts all frames |
