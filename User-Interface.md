@@ -12,7 +12,7 @@ python tauren_main.py -h
 
 # Tauren-MD configuration file
 
-The Tauren-MD configuration file (`tauren_config.json`) is a JSON dictionary. It is composed of two main blocks (dictionaries):
+The Tauren-MD configuration file, [tauren_config.json](https://github.com/joaomcteixeira/Tauren-MD/blob/master/tauren_config.json), is a JSON dictionary. It is composed of two main blocks (dictionaries):
 
 1. "Input Data"
 1. "Actions"
