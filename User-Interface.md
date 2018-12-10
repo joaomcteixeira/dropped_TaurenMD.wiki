@@ -9,17 +9,17 @@ To get help on how to run the `tauren_main.py` file simply run:
 ```
 python tauren_main.py -h
 
-positional arguments:
-  config                Tauren-MD configuration JSON file
-
 optional arguments:
   -h, --help            show this help message and exit
+  -c CONFIG, --config CONFIG
+                        Tauren-MD configuration JSON file. If not provided
+                        runs the default config: simply loads trajectory and
+                        shows information
   -traj TRAJECTORY, --trajectory TRAJECTORY
                         Trajectory file (('.xtc', '.nc', '.trr', '.h5',
                         '.pdb', '.binpos', '.dcd'))
   -top TOPOLOGY, --topology TOPOLOGY
                         Topology file (('.pdb', '.cif'))
-
 ```
 
 # Tauren-MD configuration file

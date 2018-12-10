@@ -21,3 +21,4 @@ Export actions, as the name says, are all those actions that relate to exporting
 | Name | config entry  | Second Header |
 | ------------- | ------------- | ------------- |
 | Frames2PDB | `"frames2PDB": [true, {"frames": "all", "suffix":"_"}]` | Extracts trajectory frames to PDB files using _sufix_ name. _frames_ (opt, str): frame or range of frames to extract (INCLUSIVE), examples: "0", "0:", ":500", "10:50", "1,40,65,100". Defaults to "all" -> extracts all frames |
+| save_traj | `"save_traj": [true, {"file_name": "traj_OUTPUT.dcd", overwrite=true}]` | Saves trajectory to file, trajectory format is given by extension name. |

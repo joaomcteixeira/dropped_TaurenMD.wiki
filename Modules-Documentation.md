@@ -105,6 +105,8 @@ try_mdtraj_image_molecules(
 
 `from tauren.core import export`
 
+## frames2PDB
+
 ```
 frames2PDB(traj, frames="all", suffix="_"):
     """
@@ -117,5 +119,23 @@ frames2PDB(traj, frames="all", suffix="_"):
                 "0", "0:", ":500", "10:50", "1,40,65,100"
             Defaults to "all" -> extracts all frames
         
+    """
+```
+
+## save_traj
+
+```
+save_traj(traj, file_name="traj_output.dcd", overwrite=True):
+    """
+    Saves trajectory to <file_name>.
+    Trajectory format is given by extension name.
+    
+    Uses mdtraj.Trajectory.save()
+    
+    Parameters:
+    
+        - file_name (str): name of the output trajectory file.
+        
+        - overwrite (bool): if file_name already exists, overwrites it.
     """
 ```
