@@ -2,7 +2,7 @@ This page gathers the list of all user configurable actions in Tauren-MD.
 
 All actions are functions inside Tauren-MD modules, that are stored inside `tauren` directory; if you are a developer please go forward exploting it if you wish `;-)`.
 
-The tables bellow describe the actions available, the `config entry` gives you the direct command to add to the `actions` dictionary inside the `tauren_config.json` - read further [here](https://github.com/joaomcteixeira/Tauren-MD/wiki/User-Interface).
+The tables bellow describe the actions available, the `config entry` columns gives the direct command to add to the `actions` dictionary inside the `tauren_config.json` - read further [here](https://github.com/joaomcteixeira/Tauren-MD/wiki/User-Interface).
 
 # Transform actions
 
@@ -20,5 +20,4 @@ Export actions, as the name says, are all those actions that relate to exporting
 
 | Name | config entry  | Second Header |
 | ------------- | ------------- | ------------- |
-| Frames2PDB | `"frames2PDB": [true, {"frames": "all", "suffix":"_"}]` | Extracts trajectory frames to PDB files using _sufix_ name.  
-_frames_ (opt, str): frame or range of frames to extract (INCLUSIVE), examples: "0", "0:", ":500", "10:50", "1,40,65,100". Defaults to "all" -> extracts all frames |
+| Frames2PDB | `"frames2PDB": [true, {"frames": "all", "suffix":"_"}]` | Extracts trajectory frames to PDB files using _sufix_ name. _frames_ (opt, str): frame or range of frames to extract (INCLUSIVE), examples: "0", "0:", ":500", "10:50", "1,40,65,100". Defaults to "all" -> extracts all frames |
