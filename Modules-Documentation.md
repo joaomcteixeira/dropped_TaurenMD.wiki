@@ -2,6 +2,23 @@
 
 `from tauren.core import openlib`
 
+## load_json_config
+
+```
+load_json_config(config_path)
+    Loads configuration JSON file into a collections.namedtuple()
+    
+    Parameters:
+    
+        - config_path (str): path to .json file
+    
+    Returns:
+    
+        - namedtuple() with 'typename' = 'config and 'field_names'
+            the JSON config keys.
+
+```
+
 ## load_traj
 
 ```
@@ -21,23 +38,6 @@ load_traj(traj_file, topo_file)
     
         - mdtraj.Trajectory object
         (http://mdtraj.org/1.9.0/api/generated/mdtraj.Trajectory.html)
-```
-
-## load_json_config
-
-```
-load_json_config(config_path)
-    Loads configuration JSON file into a collections.namedtuple()
-    
-    Parameters:
-    
-        - config_path (str): path to .json file
-    
-    Returns:
-    
-        - namedtuple() with 'typename' = 'config and 'field_names'
-            the JSON config keys.
-
 ```
 
 # transform
