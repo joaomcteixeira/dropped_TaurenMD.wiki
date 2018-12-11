@@ -105,8 +105,25 @@ _is equal to this:_
     }
 ```
 
+### Repeating actions
+
+It's very easy to repeat an action. Simply, add tailling underscores `_` to the action name such as no action name is repeated. For example, if you want to export the trajectory in different formats:
+
+```json
+"actions": {
+    "remove_solvent": [true, {}],
+    "save_traj": [true, {"file_name": "production_imaged_all.dcd", "overwrite":true}],
+    "save_traj_": [true, {"file_name": "production_imaged_all.pdb", "overwrite":true}],
+    "save_traj__": [true, {"file_name": "production_imaged_all.gro", "overwrite":true}]
+    }
+```
+
+### Other notes
+
 Also, when adding actions, REMEMBER to add the trailing comma `,` after the action command, EXCEPT for the last action - see the examples above.
 
 If a given action does not has additional options, an empty dictionary `{}` should be passed as second element of the configuration list, as is the case of `"remove_solvent": [true, {}]`.
+
+### List of available actions
 
 You can access the full list of actions and its options [here](https://github.com/joaomcteixeira/Tauren-MD/wiki/List-of-Actions).
