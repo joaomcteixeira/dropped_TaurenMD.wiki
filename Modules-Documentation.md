@@ -67,14 +67,18 @@ reduce_equidistant(traj, step=1):
 
 ## remove_solvent
 
+Performs [MDTraj.Trajectory.remove_solvent()](http://mdtraj.org/development/api/generated/mdtraj.Trajectory.html#mdtraj.Trajectory.remove_solvent).
+
 ```
-remove_solvent(traj, **kwargs):
+remove_solvent(traj, exclude=None):
     """
     Removes solvent from Trajectory.
     
     Parameters:
     
         - traj (MDTraj.Trajectory)
+        
+        - accepts same parameters as MDTraj.Trajectory.remove_solvent()
     
     Returns:
         
@@ -83,6 +87,8 @@ remove_solvent(traj, **kwargs):
 ```
 
 ## try_mdtraj_image_molecules
+
+Performs Performs [MDTraj.Trajectory.image_molecules()](http://mdtraj.org/development/api/generated/mdtraj.Trajectory.html#mdtraj.Trajectory.image_molecules).
 
 ```
 try_mdtraj_image_molecules(
