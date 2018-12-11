@@ -122,7 +122,7 @@ It's very easy to repeat an action. Simply, add tailling underscores `_` to the 
 
 Also, when adding actions, REMEMBER to add the trailing comma `,` after the action command, EXCEPT for the last action - see the examples above.
 
-If a given action does not has additional options, an empty dictionary `{}` should be passed as second element of the configuration list, as is the case of `"remove_solvent": [true, {}]`.
+If a given action does not has additional options, an empty dictionary `{}` should be passed as second element of the configuration list, for example: `"action_name": [true, {}]`.
 
 ### List of available actions
 
