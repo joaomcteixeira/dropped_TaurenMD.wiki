@@ -11,7 +11,7 @@ Transform actions, as the name says, are all those actions that somehow transfor
 | Name | config entry  | Second Header |
 | ------------- | ------------- | ------------- |
 | Reduce Equidistant | Reduces trajectory in equidistant frames separated by <step>... [more](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#reduce_equidistant)| `"reduce_equidistant": [true, {"step":10}]`  |
-| Remove Solvent  | Removes solvent from Trajectory... [more]() | `"remove_solvent": [true, {}]` |
+| Remove Solvent  | Removes solvent from Trajectory... [more](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#remove_solvent) | `"remove_solvent": [true, {}]` |
 | Image Molecules | Wrap molecules to unit cell, centers in the solvent... [more](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#try_mdtraj_image_molecules) | `"try_mdtraj_image_molecules": [true, {"anchor_molecules": null, "other_molecules": null, "sorted_bonds": null, "make_whole": null}]` |
 
 # Export actions
