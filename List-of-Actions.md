@@ -10,9 +10,9 @@ Transform actions, as the name says, are all those actions that somehow transfor
 
 | Name | config entry  | Second Header |
 | ------------- | ------------- | ------------- |
-| Reduce Equidistant | `"reduce_equidistant": [true, {"step":10}]`  | Reduces trajectory in equidistant frames separated by <step> frames. step (int): the number of steps between equidistant frames. Defaults to 1 |
-| Remove Solvent  | `"remove_solvent": [true, {}]` | Removes solvent from Trajectory |
-|Image Molecules | `"try_mdtraj_image_molecules": [true, {"anchor_molecules": null, "other_molecules": null, "sorted_bonds": null, "make_whole": null}]` | Performs [MDTraj.Trajectory.image_molecules](http://mdtraj.org/development/api/generated/mdtraj.Trajectory.html#mdtraj.Trajectory.image_molecules) |
+| Reduce Equidistant | Reduces trajectory in equidistant frames separated by <step>... [more](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#reduce_equidistant)| `"reduce_equidistant": [true, {"step":10}]`  |
+| Remove Solvent  | Removes solvent from Trajectory | `"remove_solvent": [true, {}]` |
+| Image Molecules | Performs [MDTraj.Trajectory.image_molecules](http://mdtraj.org/development/api/generated/mdtraj.Trajectory.html#mdtraj.Trajectory.image_molecules) | `"try_mdtraj_image_molecules": [true, {"anchor_molecules": null, "other_molecules": null, "sorted_bonds": null, "make_whole": null}]` |
 
 # Export actions
 
@@ -20,5 +20,5 @@ Export actions, as the name says, are all those actions that relate to exporting
 
 | Name | config entry  | Second Header |
 | ------------- | ------------- | ------------- |
-| Frames2PDB | `"frames2PDB": [true, {"frames": "all", "suffix":"_"}]` | Extracts trajectory frames to PDB files using _sufix_ name. _frames_ (opt, str): frame or range of frames to extract (INCLUSIVE), examples: "0", "0:", ":500", "10:50", "1,40,65,100". Defaults to "all" -> extracts all frames |
-| save_traj | `"save_traj": [true, {"file_name": "traj_OUTPUT.dcd", overwrite=true}]` | Saves trajectory to file, trajectory format is given by extension name. |
+| Frames2PDB | Extracts trajectory frames to PDB files... [more](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#frames2pdb) | `"frames2PDB": [true, {"frames": "all", "suffix":"_"}]` |
+| save_traj | Saves trajectory to file... [more](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#save_traj) | `"save_traj": [true, {"file_name": "traj_OUTPUT.dcd", overwrite=true}]` |
