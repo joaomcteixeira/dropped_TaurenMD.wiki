@@ -2,20 +2,20 @@
 Updated to version: 2.1.0
 ```
 
-- [tauren/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#tauren)
-        - [commons](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#commons)
-        - [logger](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#logger)
-    - [communicate/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#communicate)
-            - [export](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#export)
-            - [read](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#read)
-    - [calculate/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#calculate)
-            - [fromtraj](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#fromtraj)
-    - [plot/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot)
-            - [rmsds](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#rmsds)
-    - [interface/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#interface)
-            - [interface](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#interface)
-    - [transform/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#transform)
-            - [transform](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#transform)
+- [tauren/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#tauren)  
+  - [commons](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#commons)  
+  - [logger](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#logger)  
+  - [communicate/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#communicate)
+    - [export](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#export)
+    - [read](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#read)
+  - [calculate/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#calculate)
+    - [fromtraj](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#fromtraj)
+  - [plot/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot)
+    - [rmsds](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#rmsds)
+  - [interface/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#interface)
+    - [interface](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#interface)
+  - [transform/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#transform)
+    - [transform](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#transform)
 # tauren/
 
 ```
