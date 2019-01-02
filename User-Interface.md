@@ -1,3 +1,7 @@
+```
+Updated to version: 2.0.0
+```
+
 Tauren-MD is built such that all its functionalities can be used without requiring any programming skills from the user.  
 
 The only necessary requirement is to configure the `tauren_config.json` file according to your preferences and run the `tauren_main.py` file. See bellow how to do this.
@@ -31,7 +35,7 @@ The Tauren-MD configuration file, [tauren_config.json](https://github.com/joaomc
 
 ## Input Data
 
-The `"input_data"` dictionary inside the `tauren_config.json` file, contains the `PATHS` to the necessary input data. In the current version, those are `trajectory` and `topology` file paths. These files should be as described by `openlib.load_traj()`:
+The `"input_data"` dictionary inside the `tauren_config.json` file, contains the `PATHS` to the necessary input data. In the current version, those are `trajectory` and `topology` file paths. These files should be as described by `tauren.communicate.load_traj()`:
 
 ```
 - traj_file (str): trajectory file name (path)

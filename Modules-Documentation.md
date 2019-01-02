@@ -1,8 +1,14 @@
-# openlib
+```
+Updated to version: 2.0.0
+```
 
-`from tauren.core import openlib`
+# communicate
 
-## load_json_config
+`from tauren import communicate`
+
+## read
+
+### load_json_config
 
 ```
 load_json_config(config_path)
@@ -19,7 +25,7 @@ load_json_config(config_path)
 
 ```
 
-## load_traj
+### load_traj
 
 ```
 load_traj(traj_file, topo_file)
@@ -40,11 +46,52 @@ load_traj(traj_file, topo_file)
         (http://mdtraj.org/1.9.0/api/generated/mdtraj.Trajectory.html)
 ```
 
+## export
+
+`from tauren.core import export`
+
+### frames2PDB
+
+```
+frames2PDB(traj, frames="all", suffix="_"):
+    """
+    Extracts trajectory frames to PDB files using <sufix> name.
+    
+    Parameters:
+    
+        - frames (opt, str): frame or range of frames to extract
+            (INCLUSIVE), examples:
+                "0", "0:", ":500", "10:50", "1,40,65,100"
+            Defaults to "all" -> extracts all frames
+        
+    """
+```
+
+### save_traj
+
+```
+save_traj(traj, file_name="traj_output.dcd", overwrite=True):
+    """
+    Saves trajectory to <file_name>.
+    Trajectory format is given by extension name.
+    
+    Uses mdtraj.Trajectory.save()
+    
+    Parameters:
+    
+        - file_name (str): name of the output trajectory file.
+        
+        - overwrite (bool): if file_name already exists, overwrites it.
+    """
+```
+
 # transform
 
-`from tauren.core import transform`
+`from tauren import transform`
 
-## reduce_equidistant
+## transform
+
+### reduce_equidistant
 
 ```
 reduce_equidistant(traj, step=1):
@@ -65,7 +112,7 @@ reduce_equidistant(traj, step=1):
     """
 ```
 
-## remove_solvent
+### remove_solvent
 
 Performs [MDTraj.Trajectory.remove_solvent()](http://mdtraj.org/development/api/generated/mdtraj.Trajectory.html#mdtraj.Trajectory.remove_solvent).
 
@@ -86,12 +133,12 @@ remove_solvent(traj, exclude=None):
     """
 ```
 
-## try_mdtraj_image_molecules
+### mdtraj_image_molecules
 
 Performs Performs [MDTraj.Trajectory.image_molecules()](http://mdtraj.org/development/api/generated/mdtraj.Trajectory.html#mdtraj.Trajectory.image_molecules).
 
 ```
-try_mdtraj_image_molecules(
+mdtraj_image_molecules(
         traj,
         anchor_molecules=None,
         other_molecules=None,
@@ -104,44 +151,5 @@ try_mdtraj_image_molecules(
     Returns:
     
         - modified trajectory
-    """
-```
-
-# export
-
-`from tauren.core import export`
-
-## frames2PDB
-
-```
-frames2PDB(traj, frames="all", suffix="_"):
-    """
-    Extracts trajectory frames to PDB files using <sufix> name.
-    
-    Parameters:
-    
-        - frames (opt, str): frame or range of frames to extract
-            (INCLUSIVE), examples:
-                "0", "0:", ":500", "10:50", "1,40,65,100"
-            Defaults to "all" -> extracts all frames
-        
-    """
-```
-
-## save_traj
-
-```
-save_traj(traj, file_name="traj_output.dcd", overwrite=True):
-    """
-    Saves trajectory to <file_name>.
-    Trajectory format is given by extension name.
-    
-    Uses mdtraj.Trajectory.save()
-    
-    Parameters:
-    
-        - file_name (str): name of the output trajectory file.
-        
-        - overwrite (bool): if file_name already exists, overwrites it.
     """
 ```
