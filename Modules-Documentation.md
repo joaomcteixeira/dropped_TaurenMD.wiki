@@ -5,31 +5,31 @@ Updated to version: 2.1.0
 # Index
 - [tauren/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#tauren)
     - [commons.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#commons.py)
-      - [func int_slicer.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#int_slicer)
+      - [func... int_slicer.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#int_slicer)
     - [logger.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#logger.py)
-      - [func get_log.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#get_log)
+      - [func... get_log.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#get_log)
   - [communicate/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#communicate)
       - [export.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#export.py)
-        - [func frames2PDB.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#frames2PDB)
-        - [func save_traj.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#save_traj)
+        - [func... frames2PDB.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#frames2PDB)
+        - [func... save_traj.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#save_traj)
       - [read.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#read.py)
-        - [func load_json_config.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#load_json_config)
-        - [func load_traj.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#load_traj)
+        - [func... load_json_config.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#load_json_config)
+        - [func... load_traj.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#load_traj)
   - [calculate/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#calculate)
       - [fromtraj.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#fromtraj.py)
-        - [func calc_rmsds.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#calc_rmsds)
+        - [func... calc_rmsds.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#calc_rmsds)
   - [plot/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot)
       - [rmsds.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#rmsds.py)
-        - [func plot_chain_per_subplot.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot_chain_per_subplot)
-        - [func plot_chains_single_subplot.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot_chains_single_subplot)
-        - [func plot_combined.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot_combined)
+        - [func... plot_chain_per_subplot.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot_chain_per_subplot)
+        - [func... plot_chains_single_subplot.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot_chains_single_subplot)
+        - [func... plot_combined.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot_combined)
   - [interface/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#interface)
       - [interface.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#interface.py)
   - [transform/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#transform)
       - [transform.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#transform.py)
-        - [func mdtraj_image_molecules.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#mdtraj_image_molecules)
-        - [func reduce_equidistant.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#reduce_equidistant)
-        - [func remove_solvent.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#remove_solvent)
+        - [func... mdtraj_image_molecules.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#mdtraj_image_molecules)
+        - [func... reduce_equidistant.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#reduce_equidistant)
+        - [func... remove_solvent.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#remove_solvent)
 # tauren/
 [Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
 
@@ -101,7 +101,7 @@ DATA
 
 ```
 
-### func int_slicer.()
+### int_slicer.()
 [Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
 
 ```
@@ -159,7 +159,7 @@ DATA
 
 ```
 
-### func get_log.()
+### get_log.()
 [Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
 
 ```
@@ -249,7 +249,7 @@ DATA
 
 ```
 
-#### func frames2PDB.()
+#### frames2PDB.()
 [Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
 
 ```
@@ -270,7 +270,7 @@ frames2PDB(traj, *args, frames='all', prefix='_', **kwargs)
 
 ```
 
-#### func save_traj.()
+#### save_traj.()
 [Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
 
 ```
@@ -354,7 +354,7 @@ DATA
 
 ```
 
-#### func load_json_config.()
+#### load_json_config.()
 [Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
 
 ```
@@ -374,7 +374,7 @@ load_json_config(config_path)
 
 ```
 
-#### func load_traj.()
+#### load_traj.()
 [Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
 
 ```
@@ -455,7 +455,7 @@ DATA
 
 ```
 
-#### func calc_rmsds.()
+#### calc_rmsds.()
 [Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
 
 ```
@@ -561,7 +561,7 @@ DATA
 
 ```
 
-#### func plot_chain_per_subplot.()
+#### plot_chain_per_subplot.()
 [Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
 
 ```
@@ -584,7 +584,7 @@ plot_chain_per_subplot(traj, *args, chains='all', colors='None', fig_name='RMSDS
 
 ```
 
-#### func plot_chains_single_subplot.()
+#### plot_chains_single_subplot.()
 [Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
 
 ```
@@ -605,7 +605,7 @@ plot_chains_single_subplot(traj, *args, chains='all', fig_name='RMSDS_plot_chain
 
 ```
 
-#### func plot_combined.()
+#### plot_combined.()
 [Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
 
 ```
@@ -771,7 +771,7 @@ DATA
 
 ```
 
-#### func mdtraj_image_molecules.()
+#### mdtraj_image_molecules.()
 [Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
 
 ```
@@ -786,7 +786,7 @@ mdtraj_image_molecules(traj, *args, anchor_molecules=None, other_molecules=None,
 
 ```
 
-#### func reduce_equidistant.()
+#### reduce_equidistant.()
 [Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
 
 ```
@@ -809,7 +809,7 @@ reduce_equidistant(traj, *args, step=1, **kwargs)
 
 ```
 
-#### func remove_solvent.()
+#### remove_solvent.()
 [Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
 
 ```
@@ -832,3 +832,4 @@ remove_solvent(traj, *args, exclude=None, **kwargs)
         - solventless trajectory (MDTraj.Trajectory)
 
 ```
+
