@@ -1,8 +1,7 @@
 ```
 Updated with version: 2.1.0
 ```
-
-
+# Index
 - [package... tauren](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#tauren)
   - [module... commons.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#commonspy)
     - [function... int_slicer](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#int_slicer)
