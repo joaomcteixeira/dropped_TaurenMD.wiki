@@ -1,68 +1,53 @@
 ```
-Updated to version: 2.1.0 
+Updated with version: 2.1.0
 ```
 
-# Index
-- [tauren/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#tauren)
-    - [commons.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#commonspy)
-      - [func... int_slicer.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#int_slicer)
-    - [logger.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#loggerpy)
-      - [func... get_log.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#get_log)
-  - [communicate/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#communicate)
-      - [export.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#exportpy)
-        - [func... frames2PDB.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#frames2PDB)
-        - [func... save_traj.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#save_traj)
-      - [read.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#readpy)
-        - [func... load_json_config.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#load_json_config)
-        - [func... load_traj.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#load_traj)
-  - [calculate/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#calculate)
-      - [fromtraj.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#fromtrajpy)
-        - [func... calc_rmsds.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#calc_rmsds)
-  - [plot/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot)
-      - [rmsds.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#rmsdspy)
-        - [func... plot_chain_per_subplot.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot_chain_per_subplot)
-        - [func... plot_chains_single_subplot.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot_chains_single_subplot)
-        - [func... plot_combined.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot_combined)
-  - [interface/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#interface)
-      - [interface.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#interfacepy)
-  - [transform/](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#transform)
-      - [transform.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#transformpy)
-        - [func... mdtraj_image_molecules.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#mdtraj_image_molecules)
-        - [func... reduce_equidistant.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#reduce_equidistant)
-        - [func... remove_solvent.()](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#remove_solvent)
-# tauren/
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
 
+- [package... tauren](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#tauren)
+  - [module... commons.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#commonspy)
+    - [function... int_slicer](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#int_slicer)
+  - [module... logger.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#loggerpy)
+    - [function... get_log](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#get_log)
+  - [package... communicate](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#communicate)
+    - [module... export.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#exportpy)
+      - [function... frames2PDB](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#frames2PDB)
+      - [function... save_traj](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#save_traj)
+    - [module... read.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#readpy)
+      - [function... load_json_config](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#load_json_config)
+      - [function... load_traj](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#load_traj)
+  - [package... calculate](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#calculate)
+    - [module... fromtraj.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#fromtrajpy)
+      - [function... calc_rmsds](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#calc_rmsds)
+  - [package... plot](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot)
+    - [module... rmsds.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#rmsdspy)
+      - [function... plot_chain_per_subplot](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot_chain_per_subplot)
+      - [function... plot_chains_single_subplot](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot_chains_single_subplot)
+      - [function... plot_combined](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot_combined)
+  - [package... interface](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#interface)
+    - [module... interface.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#interfacepy)
+  - [package... transform](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#transform)
+    - [module... transform.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#transformpy)
+      - [function... mdtraj_image_molecules](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#mdtraj_image_molecules)
+      - [function... reduce_equidistant](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#reduce_equidistant)
+      - [function... remove_solvent](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#remove_solvent)
+# tauren
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: package __init__.py in __init__
+Python Library Documentation: module __init__
 
 NAME
-    __init__.py
-
-PACKAGE CONTENTS
-    _core (package)
-    calculate (package)
-    commons
-    communicate (package)
-    interface (package)
-    logger
-    plot (package)
-    transform (package)
+    __init__
 
 DATA
     __all__ = ['tlog', 'tcommons', '_core', 'tcomm', 'ttrans', 'tcalc', 't...
-
-
 ```
-
 ## commons.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: module commons.py in commons
+Python Library Documentation: module commons
 
 NAME
-    commons.py - CONTAINS COMMONS FUNCTIONS
+    commons - CONTAINS COMMONS FUNCTIONS
 
 DESCRIPTION
     Copyright © 2018-2019 Tauren-MD Project
@@ -96,16 +81,12 @@ FUNCTIONS
             - "10:100:2"
 
 DATA
-    log = <Logger commons.py (DEBUG)>
-
-
+    log = <Logger commons (DEBUG)>
 ```
-
-### int_slicer.()
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+### int_slicer
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: function int_slicer in module commons.py
+Python Library Documentation: function int_slicer in module commons
 
 int_slicer(slicer, top, *args, **kwargs)
     Returns a list of (integer) frames from a slicer string.
@@ -117,17 +98,14 @@ int_slicer(slicer, top, *args, **kwargs)
         - ":500"
         - "10:50"
         - "10:100:2"
-
 ```
-
 ## logger.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: module logger.py in logger
+Python Library Documentation: module logger
 
 NAME
-    logger.py - MODULE PROVIDES LOGGER TO TAUREN-MD
+    logger - MODULE PROVIDES LOGGER TO TAUREN-MD
 
 DESCRIPTION
     Copyright © 2018-2019 Tauren-MD Project
@@ -155,48 +133,33 @@ FUNCTIONS
 DATA
     log_file_name = 'tauren-md.log'
     tauren_log_config = {'disable_existing_loggers': False, 'formatters': ...
-
-
 ```
-
-### get_log.()
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+### get_log
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: function get_log in module logger.py
+Python Library Documentation: function get_log in module logger
 
 get_log(name)
     Configures logger for Tauren MD.
-
 ```
-
-## communicate/
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+## communicate
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: package __init__.py in __init__
+Python Library Documentation: module __init__
 
 NAME
-    __init__.py
-
-PACKAGE CONTENTS
-    export
-    read
+    __init__
 
 DATA
     __all__ = ['read', 'export']
-
-
 ```
-
 ### export.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: module export.py in export
+Python Library Documentation: module export
 
 NAME
-    export.py - MODULE PROVIDES FUNCTIONS TO EXPORT TRAJECTORIES
+    export - MODULE PROVIDES FUNCTIONS TO EXPORT TRAJECTORIES
 
 DESCRIPTION
     Copyright © 2018-2019 Tauren-MD Project
@@ -244,16 +207,12 @@ FUNCTIONS
             - overwrite (bool): if file_name already exists, overwrites it.
 
 DATA
-    log = <Logger export.py (DEBUG)>
-
-
+    log = <Logger export (DEBUG)>
 ```
-
-#### frames2PDB.()
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+#### frames2PDB
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: function frames2PDB in module export.py
+Python Library Documentation: function frames2PDB in module export
 
 frames2PDB(traj, *args, frames='all', prefix='_', **kwargs)
     Extracts trajectory frames to PDB files using <sufix> name.
@@ -267,14 +226,11 @@ frames2PDB(traj, *args, frames='all', prefix='_', **kwargs)
         
         - prefix (opt, str): the prefix name for extracted PDBs.
             Defailts to "_"
-
 ```
-
-#### save_traj.()
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+#### save_traj
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: function save_traj in module export.py
+Python Library Documentation: function save_traj in module export
 
 save_traj(traj, *args, file_name='traj_output.dcd', overwrite=True, **kwargs)
     Saves trajectory to <file_name>.
@@ -287,17 +243,14 @@ save_traj(traj, *args, file_name='traj_output.dcd', overwrite=True, **kwargs)
         - file_name (str): name of the output trajectory file.
         
         - overwrite (bool): if file_name already exists, overwrites it.
-
 ```
-
 ### read.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: module read.py in read
+Python Library Documentation: module read
 
 NAME
-    read.py - MODULE PROVIDES FUNCTIONS TO OPEN TRAJECTORIES
+    read - MODULE PROVIDES FUNCTIONS TO OPEN TRAJECTORIES
 
 DESCRIPTION
     Copyright © 2018-2019 Tauren-MD Project
@@ -349,16 +302,12 @@ FUNCTIONS
             (http://mdtraj.org/1.9.0/api/generated/mdtraj.Trajectory.html)
 
 DATA
-    log = <Logger read.py (DEBUG)>
-
-
+    log = <Logger read (DEBUG)>
 ```
-
-#### load_json_config.()
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+#### load_json_config
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: function load_json_config in module read.py
+Python Library Documentation: function load_json_config in module read
 
 load_json_config(config_path)
     Loads configuration JSON file into a collections.namedtuple()
@@ -371,14 +320,11 @@ load_json_config(config_path)
     
         - namedtuple() with 'typename' = 'config and 'field_names'
             the JSON config keys.
-
 ```
-
-#### load_traj.()
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+#### load_traj
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: function load_traj in module read.py
+Python Library Documentation: function load_traj in module read
 
 load_traj(traj_file, topo_file)
     Loads MD trajectory.
@@ -396,35 +342,25 @@ load_traj(traj_file, topo_file)
     
         - tuple (mdtraj.Trajectory object, )
         (http://mdtraj.org/1.9.0/api/generated/mdtraj.Trajectory.html)
-
 ```
-
-## calculate/
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+## calculate
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: package __init__.py in __init__
+Python Library Documentation: module __init__
 
 NAME
-    __init__.py
-
-PACKAGE CONTENTS
-    fromtraj
+    __init__
 
 DATA
     __all__ = ['fromtraj']
-
-
 ```
-
 ### fromtraj.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: module fromtraj.py in fromtraj
+Python Library Documentation: module fromtraj
 
 NAME
-    fromtraj.py - Functions to calculate parameters from single trajectories.
+    fromtraj - Functions to calculate parameters from single trajectories.
 
 DESCRIPTION
     Copyright © 2018-2019 Tauren-MD Project
@@ -450,49 +386,34 @@ FUNCTIONS
         Calculates RMSDs from trajectory.
 
 DATA
-    log = <Logger fromtraj.py (DEBUG)>
-
-
+    log = <Logger fromtraj (DEBUG)>
 ```
-
-#### calc_rmsds.()
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+#### calc_rmsds
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: function calc_rmsds in module fromtraj.py
+Python Library Documentation: function calc_rmsds in module fromtraj
 
 calc_rmsds(traj, *args, ref_frame=0, **kwargs)
     Calculates RMSDs from trajectory.
-
 ```
-
-## plot/
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+## plot
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: package __init__.py in __init__
+Python Library Documentation: module __init__
 
 NAME
-    __init__.py
-
-PACKAGE CONTENTS
-    _commons
-    rmsds
+    __init__
 
 DATA
     __all__ = ['rmsds', 'pltcommons']
-
-
 ```
-
 ### rmsds.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: module rmsds.py in rmsds
+Python Library Documentation: module rmsds
 
 NAME
-    rmsds.py - Fuctions to plot RMSDs.
+    rmsds - Fuctions to plot RMSDs.
 
 DESCRIPTION
     Copyright © 2018-2019 Tauren-MD Project
@@ -556,16 +477,12 @@ FUNCTIONS
                 name of the output figure.
 
 DATA
-    log = <Logger rmsds.py (DEBUG)>
-
-
+    log = <Logger rmsds (DEBUG)>
 ```
-
-#### plot_chain_per_subplot.()
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+#### plot_chain_per_subplot
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: function plot_chain_per_subplot in module rmsds.py
+Python Library Documentation: function plot_chain_per_subplot in module rmsds
 
 plot_chain_per_subplot(traj, *args, chains='all', colors='None', fig_name='RMSDS_plot_chain_per_subplot.pdf', **kwargs)
     Plots RMSD for individual chains.
@@ -581,14 +498,11 @@ plot_chain_per_subplot(traj, *args, chains='all', colors='None', fig_name='RMSDS
         
         - fig_name (str, opt, def: "RMSDS_plot_combined.pdf"): the
             name of the output figure.
-
 ```
-
-#### plot_chains_single_subplot.()
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+#### plot_chains_single_subplot
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: function plot_chains_single_subplot in module rmsds.py
+Python Library Documentation: function plot_chains_single_subplot in module rmsds
 
 plot_chains_single_subplot(traj, *args, chains='all', fig_name='RMSDS_plot_chains_single_subplot.pdf', colors='None', **kwargs)
     Plots the RMSDs of the selected chains in a single subplot.
@@ -602,14 +516,11 @@ plot_chains_single_subplot(traj, *args, chains='all', fig_name='RMSDS_plot_chain
         
         - fig_name (str, opt, def: "RMSDS_plot_combined.pdf"): the
             name of the output figure.
-
 ```
-
-#### plot_combined.()
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+#### plot_combined
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: function plot_combined in module rmsds.py
+Python Library Documentation: function plot_combined in module rmsds
 
 plot_combined(traj, *args, color='blue', chains='all', fig_name='RMSDS_plot_combined.pdf', **kwargs)
     Plots a single plot with the combined RMSD for all chains.
@@ -623,35 +534,25 @@ plot_combined(traj, *args, color='blue', chains='all', fig_name='RMSDS_plot_comb
         
         - fig_name (str, opt, def: "RMSDS_plot_combined.pdf"): the
             name of the output figure.
-
 ```
-
-## interface/
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+## interface
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: package __init__.py in __init__
+Python Library Documentation: module __init__
 
 NAME
-    __init__.py
-
-PACKAGE CONTENTS
-    interface
+    __init__
 
 DATA
     __all__ = ['interface']
-
-
 ```
-
 ### interface.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: module interface.py in interface
+Python Library Documentation: module interface
 
 NAME
-    interface.py - CONTAINS GENERAL AND SYSTEM VARIABLES
+    interface - CONTAINS GENERAL AND SYSTEM VARIABLES
 
 DESCRIPTION
     Copyright © 2018-2019 Tauren-MD Project
@@ -676,36 +577,25 @@ DATA
     actions_dict = {'frames2PDB': <function frames2PDB>, 'plot_chain_per_s...
     topology_types = ('.pdb', '.cif')
     trajectory_types = ('.xtc', '.nc', '.trr', '.h5', '.pdb', '.binpos', '...
-
-
 ```
-
-## transform/
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+## transform
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: package __init__.py in __init__
+Python Library Documentation: module __init__
 
 NAME
-    __init__.py
-
-PACKAGE CONTENTS
-    transform
+    __init__
 
 DATA
     __all__ = ['transform']
-
-
 ```
-
 ### transform.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: module transform.py in transform
+Python Library Documentation: module transform
 
 NAME
-    transform.py - CONTAINS FUNCTIONS TO REDUCE TRAJECTORIES SIZE
+    transform - CONTAINS FUNCTIONS TO REDUCE TRAJECTORIES SIZE
 
 DESCRIPTION
     Copyright © 2018-2019 Tauren-MD Project
@@ -766,16 +656,12 @@ FUNCTIONS
             - solventless trajectory (MDTraj.Trajectory)
 
 DATA
-    log = <Logger transform.py (DEBUG)>
-
-
+    log = <Logger transform (DEBUG)>
 ```
-
-#### mdtraj_image_molecules.()
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+#### mdtraj_image_molecules
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: function mdtraj_image_molecules in module transform.py
+Python Library Documentation: function mdtraj_image_molecules in module transform
 
 mdtraj_image_molecules(traj, *args, anchor_molecules=None, other_molecules=None, sorted_bonds=None, make_whole=True, **kwargs)
     Performs MDTraj.Trajectory.image_molecules, accepts same arguments.
@@ -783,14 +669,11 @@ mdtraj_image_molecules(traj, *args, anchor_molecules=None, other_molecules=None,
     Returns:
     
         - modified trajectory
-
 ```
-
-#### reduce_equidistant.()
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+#### reduce_equidistant
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: function reduce_equidistant in module transform.py
+Python Library Documentation: function reduce_equidistant in module transform
 
 reduce_equidistant(traj, *args, step=1, **kwargs)
     Reduces trajectory in equidistant frames separated by
@@ -806,14 +689,11 @@ reduce_equidistant(traj, *args, step=1, **kwargs)
     Returns:
     
         - modified trajectory (MDTraj.Trajectory)
-
 ```
-
-#### remove_solvent.()
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)  
-
+#### remove_solvent
+[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
 ```
-Python Library Documentation: function remove_solvent in module transform.py
+Python Library Documentation: function remove_solvent in module transform
 
 remove_solvent(traj, *args, exclude=None, **kwargs)
     Removes solvent from Trajectory.
@@ -830,6 +710,4 @@ remove_solvent(traj, *args, exclude=None, **kwargs)
     Returns:
         
         - solventless trajectory (MDTraj.Trajectory)
-
 ```
-
