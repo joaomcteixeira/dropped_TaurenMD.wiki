@@ -1,53 +1,67 @@
 ```
-Updated with version: 2.1.0
+Updated with version: 0.4
 ```
-
-
-- [package... tauren](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#tauren)
-  - [module... commons.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#commonspy)
-    - [function... int_slicer](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#int_slicer)
-  - [module... logger.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#loggerpy)
-    - [function... get_log](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#get_log)
-  - [package... communicate](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#communicate)
-    - [module... export.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#exportpy)
-      - [function... frames2PDB](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#frames2PDB)
-      - [function... save_traj](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#save_traj)
-    - [module... read.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#readpy)
-      - [function... load_json_config](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#load_json_config)
-      - [function... load_traj](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#load_traj)
-  - [package... calculate](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#calculate)
-    - [module... fromtraj.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#fromtrajpy)
-      - [function... calc_rmsds](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#calc_rmsds)
-  - [package... plot](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot)
-    - [module... rmsds.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#rmsdspy)
-      - [function... plot_chain_per_subplot](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot_chain_per_subplot)
-      - [function... plot_chains_single_subplot](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot_chains_single_subplot)
-      - [function... plot_combined](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#plot_combined)
-  - [package... interface](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#interface)
-    - [module... interface.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#interfacepy)
-  - [package... transform](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#transform)
-    - [module... transform.py](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#transformpy)
-      - [function... mdtraj_image_molecules](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#mdtraj_image_molecules)
-      - [function... reduce_equidistant](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#reduce_equidistant)
-      - [function... remove_solvent](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#remove_solvent)
+# Index
+- [package... tauren](#tauren)
+  - [module... core.py](#corepy)
+  - [module... load.py](#loadpy)
+    - [function... load_json_config](#load_json_config)
+    - [function... load_traj](#load_traj)
+    - [function... namedtuple](#namedtuple)
+  - [module... logger.py](#loggerpy)
+    - [function... get_log](#get_log)
+  - [module... plot.py](#plotpy)
+    - [function... rmsd_chain_per_subplot](#rmsd_chain_per_subplot)
+    - [function... rmsd_combined_chains](#rmsd_combined_chains)
+    - [function... rmsd_individual_chains_one_subplot](#rmsd_individual_chains_one_subplot)
+  - [module... produce.py](#producepy)
+    - [function... rmsds_combined_chains](#rmsds_combined_chains)
+    - [function... rmsds_separated_chains](#rmsds_separated_chains)
+  - [module... tauren.py](#taurenpy)
+    - [class... TaurenMDTraj](#TaurenMDTraj)
+      - [function... calc_rmsds](#calc_rmsds)
+      - [function... calc_rmsds_combined_chains](#calc_rmsds_combined_chains)
+      - [function... calc_rmsds_separated_chains](#calc_rmsds_separated_chains)
+      - [function... export_data](#export_data)
+      - [function... frames2PDB](#frames2PDB)
+      - [function... get_num_of_chains](#get_num_of_chains)
+      - [function... image_molecules](#image_molecules)
+      - [function... reduce_equidistant](#reduce_equidistant)
+      - [function... remove_solvent](#remove_solvent)
+      - [function... report](#report)
+      - [function... save_traj](#save_traj)
+      - [function... slice](#slice)
+      - [function... slice_in_chains](#slice_in_chains)
+    - [class... TaurenTraj](#TaurenTraj)
+    - [class... TrajObservables](#TrajObservables)
+      - [function... store](#store)
 # tauren
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+[Go to Index](#Index)
 ```
 Python Library Documentation: module __init__
 
 NAME
-    __init__
-
-DATA
-    __all__ = ['tlog', 'tcommons', '_core', 'tcomm', 'ttrans', 'tcalc', 't...
+    __init__ - Tauren-MD package.
 ```
-## commons.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+## core.py
+[Go to Index](#Index)
 ```
-Python Library Documentation: module commons
+Python Library Documentation: module core
 
 NAME
-    commons - CONTAINS COMMONS FUNCTIONS
+    core
+
+DATA
+    topology_types = ('.pdb', '.cif')
+    trajectory_types = ('.xtc', '.nc', '.trr', '.h5', '.pdb', '.binpos', '...
+```
+## load.py
+[Go to Index](#Index)
+```
+Python Library Documentation: module load
+
+NAME
+    load - MODULE PROVIDES FUNCTIONS TO OPEN TRAJECTORIES
 
 DESCRIPTION
     Copyright © 2018-2019 Tauren-MD Project
@@ -69,38 +83,116 @@ DESCRIPTION
     along with Tauren-MD. If not, see <http://www.gnu.org/licenses/>.
 
 FUNCTIONS
-    int_slicer(slicer, top, *args, **kwargs)
-        Returns a list of (integer) frames from a slicer string.
+    load_json_config(config_path)
+        Loads configuration JSON file into a collections.namedtuple()
         
-        Slicer can be of the following formats (INCLUSIVE):
-            - "0"
-            - "0,1,5,100"
-            - "0:"
-            - ":500"
-            - "10:50"
-            - "10:100:2"
+        Parameters:
+        
+            - config_path (str): path to .json file
+        
+        Returns:
+        
+            - namedtuple() with 'typename' = 'config and 'field_names'
+                the JSON config keys.
+    
+    load_traj(traj_file, topo_file, traj_type='mdtraj')
+        Loads MD trajectory.
+        
+        Parameters
+        ----------
+        traj_file : str
+            Trajectory file name (path)
+                Formats allowed: ".xtc", ".nc", ".trr", ".h5", ".pdb",
+                    ".binpos", ".dcd"
+            
+        topo_file : str
+            Topology file name (path)
+                Formats allowed: ".pdb" and ".cif"
+        
+        traj_type : str
+            Defaults to "mdtraj".
+            The type of trajectory generated.
+        
+        Returns
+        -------
+        Tauren Trajectory
 
 DATA
-    log = <Logger commons (DEBUG)>
+    log = <Logger load (DEBUG)>
 ```
-### int_slicer
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+### load_json_config
+[Go to Index](#Index)
 ```
-Python Library Documentation: function int_slicer in module commons
+Python Library Documentation: function load_json_config in module load
 
-int_slicer(slicer, top, *args, **kwargs)
-    Returns a list of (integer) frames from a slicer string.
+load_json_config(config_path)
+    Loads configuration JSON file into a collections.namedtuple()
     
-    Slicer can be of the following formats (INCLUSIVE):
-        - "0"
-        - "0,1,5,100"
-        - "0:"
-        - ":500"
-        - "10:50"
-        - "10:100:2"
+    Parameters:
+    
+        - config_path (str): path to .json file
+    
+    Returns:
+    
+        - namedtuple() with 'typename' = 'config and 'field_names'
+            the JSON config keys.
+```
+### load_traj
+[Go to Index](#Index)
+```
+Python Library Documentation: function load_traj in module load
+
+load_traj(traj_file, topo_file, traj_type='mdtraj')
+    Loads MD trajectory.
+    
+    Parameters
+    ----------
+    traj_file : str
+        Trajectory file name (path)
+            Formats allowed: ".xtc", ".nc", ".trr", ".h5", ".pdb",
+                ".binpos", ".dcd"
+        
+    topo_file : str
+        Topology file name (path)
+            Formats allowed: ".pdb" and ".cif"
+    
+    traj_type : str
+        Defaults to "mdtraj".
+        The type of trajectory generated.
+    
+    Returns
+    -------
+    Tauren Trajectory
+```
+### namedtuple
+[Go to Index](#Index)
+```
+Python Library Documentation: function namedtuple in module collections
+
+namedtuple(typename, field_names, *, rename=False, defaults=None, module=None)
+    Returns a new subclass of tuple with named fields.
+    
+    >>> Point = namedtuple('Point', ['x', 'y'])
+    >>> Point.__doc__                   # docstring for the new class
+    'Point(x, y)'
+    >>> p = Point(11, y=22)             # instantiate with positional args or keywords
+    >>> p[0] + p[1]                     # indexable like a plain tuple
+    33
+    >>> x, y = p                        # unpack like a regular tuple
+    >>> x, y
+    (11, 22)
+    >>> p.x + p.y                       # fields also accessible by name
+    33
+    >>> d = p._asdict()                 # convert to a dictionary
+    >>> d['x']
+    11
+    >>> Point(**d)                      # convert from a dictionary
+    Point(x=11, y=22)
+    >>> p._replace(x=100)               # _replace() is like str.replace() but targets named fields
+    Point(x=100, y=22)
 ```
 ## logger.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+[Go to Index](#Index)
 ```
 Python Library Documentation: module logger
 
@@ -135,31 +227,20 @@ DATA
     tauren_log_config = {'disable_existing_loggers': False, 'formatters': ...
 ```
 ### get_log
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+[Go to Index](#Index)
 ```
 Python Library Documentation: function get_log in module logger
 
 get_log(name)
     Configures logger for Tauren MD.
 ```
-## communicate
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+## plot.py
+[Go to Index](#Index)
 ```
-Python Library Documentation: module __init__
+Python Library Documentation: module plot
 
 NAME
-    __init__
-
-DATA
-    __all__ = ['read', 'export']
-```
-### export.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
-```
-Python Library Documentation: module export
-
-NAME
-    export - MODULE PROVIDES FUNCTIONS TO EXPORT TRAJECTORIES
+    plot - Tauren-MD Plotting Functions.
 
 DESCRIPTION
     Copyright © 2018-2019 Tauren-MD Project
@@ -181,76 +262,291 @@ DESCRIPTION
     along with Tauren-MD. If not, see <http://www.gnu.org/licenses/>.
 
 FUNCTIONS
-    frames2PDB(traj, *args, frames='all', prefix='_', **kwargs)
-        Extracts trajectory frames to PDB files using <sufix> name.
+    rmsd_chain_per_subplot(x_data, y_data, *, labels='No labels provided', suptitle='RMSDs per chain', x_label='Frame Number', y_label='RMSDs', colors=['b', 'g', 'r', 'c', 'm', 'y', 'k', 'w'], alpha=0.7, grid=True, grid_color='lightgrey', grid_ls='-', grid_lw=1, grid_alpha=0.5, legend=True, legend_fs=6, legend_loc=4, fig_name='rmsd_chain_per_subplot.pdf', **kwargs)
+        Plots a single plot with the combined RMSD.
         
-        Parameters:
+        Data Relevant Parameters
+        ----------
         
-            - frames (opt, str): frame or range of frames to extract
-                (INCLUSIVE), examples:
-                    "0", "0:", ":500", "10:50", "1,40,65,100"
-                Defaults to "all" -> extracts all frames
-            
-            - prefix (opt, str): the prefix name for extracted PDBs.
-                Defailts to "_"
+        These parameters concern data representation and are considered
+        of highest importance because their incorrect use can mislead
+        data analysis and consequent conclusions.
+        
+        x_data : interable
+            Container of the X axis data. Should be accepted
+            by matplotlib.
+        
+        y_data : np.ndarray, shape=(N, M)
+            Container of the Y axis data.
+            Where N is the number of chains (data series), and
+            M the data for each series (RMSDs of a given chain)
+        
+        labels : str, optional
+            The chain labels to represent in plot legend.
+            Defauts to: "no labels provided".
+        
+        fig_name : str, optional
+            The file name with which the plot figure will be saved
+            in disk. Defaults to rmsd_individual_chains_one_subplot.pdf.
+            You can change the file type by specifying its extention in
+            the file name.
+        
+        Plot Style Parameters
+        ---------------------
+        
+        Plot style parameters concern only plot style, i.e., colors, shapes,
+        fonts, etc... and do not distort the actual data. The large number
+        of style parameters available renders unpractical their complete
+        description in this docstring. Parameter names are self-explanatory
+        and are listed in the function definition as represented by
+        help() called on this function.
     
-    save_traj(traj, *args, file_name='traj_output.dcd', overwrite=True, **kwargs)
-        Saves trajectory to <file_name>.
-        Trajectory format is given by extension name.
+    rmsd_combined_chains(x_data, y_data, *, label='No labels provided', suptitle='Combined Chain RMSDs', x_label='Frame Number', y_label='RMSDs', color='blue', alpha=0.7, grid=True, grid_color='lightgrey', grid_ls='-', grid_lw=1, grid_alpha=0.5, legend=True, legend_fs=6, legend_loc=4, fig_name='plot_rmsd_combined.pdf', **kwargs)
+        Plots a single plot with the combined RMSD.
         
-        Uses mdtraj.Trajectory.save()
+        Data Relevant Parameters
+        ----------
         
-        Parameters:
+        These parameters concern data representation and are considered
+        of highest importance because their incorrect use can mislead
+        data analysis and consequent conclusions.
         
-            - file_name (str): name of the output trajectory file.
-            
-            - overwrite (bool): if file_name already exists, overwrites it.
+        x_data : interable of numbers
+            Container of the X axis data. Should be accepted
+            by matplotlib.
+        
+        y_data : np.ndarray, shape=(M,)
+            Container of the Y axis data.
+            Where M is the RMSDs data for the combined chains.
+        
+        label : str, optional
+            The label to represent in plot legend.
+            Defauts to: "no labels provided".
+        
+        fig_name : str, optional
+            The file name with which the plot figure will be saved
+            in disk. Defaults to rmsd_individual_chains_one_subplot.pdf.
+            You can change the file type by specifying its extention in
+            the file name.
+        
+        Plot Style Parameters
+        ---------------------
+        
+        Plot style parameters concern only plot style, i.e., colors, shapes,
+        fonts, etc... and do not distort the actual data. The large number
+        of style parameters available renders unpractical their complete
+        description in this docstring. Parameter names are self-explanatory
+        and are listed in the function definition as represented by
+        help() called on this function.
+    
+    rmsd_individual_chains_one_subplot(x_data, y_data, *, labels='No labels provided', suptitle="Chains' RMSDs", x_label='Frame Number', y_label='RMSDs', colors=['b', 'g', 'r', 'c', 'm', 'y', 'k', 'w'], alpha=0.7, grid=True, grid_color='lightgrey', grid_ls='-', grid_lw=1, grid_alpha=0.5, legend=True, legend_fs=6, legend_loc=4, fig_name='rmsd_individual_chains_one_subplot.pdf', **kwargs)
+        Plots a single plot with the combined RMSD.
+        
+        Data Relevant Parameters
+        ----------
+        These parameters concern data representation and are considered
+        of highest importance because their incorrect use can mislead
+        data analysis and consequent conclusions.
+        
+        x_data : interable
+            Contains X axis data.
+            Should be accepted by matplotlib.
+        
+        y_data : np.ndarray, shape=(N, M)
+            Container of the Y axis data.
+            Where N is the number of chains (data series), and
+            M the data for each series (RMSDs of a given chain)
+        
+        labels : str, optional
+            The chain labels to represent in plot legend.
+            Defauts to: "no labels provided".
+        
+        fig_name : str, optional
+            The file name with which the plot figure will be saved
+            in disk. Defaults to rmsd_individual_chains_one_subplot.pdf.
+            You can change the file type by specifying its extention in
+            the file name.
+        
+        Plot Style Parameters
+        ---------------------
+        
+        Plot style parameters concern only plot style, i.e., colors, shapes,
+        fonts, etc... and do not distort the actual data. The large number
+        of style parameters available renders unpractical their complete
+        description in this docstring. Parameter names are self-explanatory
+        and are listed in the function definition as represented by
+        help() called on this function.
 
 DATA
-    log = <Logger export (DEBUG)>
+    log = <Logger plot (DEBUG)>
 ```
-#### frames2PDB
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+### rmsd_chain_per_subplot
+[Go to Index](#Index)
 ```
-Python Library Documentation: function frames2PDB in module export
+Python Library Documentation: function rmsd_chain_per_subplot in module plot
 
-frames2PDB(traj, *args, frames='all', prefix='_', **kwargs)
-    Extracts trajectory frames to PDB files using <sufix> name.
+rmsd_chain_per_subplot(x_data, y_data, *, labels='No labels provided', suptitle='RMSDs per chain', x_label='Frame Number', y_label='RMSDs', colors=['b', 'g', 'r', 'c', 'm', 'y', 'k', 'w'], alpha=0.7, grid=True, grid_color='lightgrey', grid_ls='-', grid_lw=1, grid_alpha=0.5, legend=True, legend_fs=6, legend_loc=4, fig_name='rmsd_chain_per_subplot.pdf', **kwargs)
+    Plots a single plot with the combined RMSD.
     
-    Parameters:
+    Data Relevant Parameters
+    ----------
     
-        - frames (opt, str): frame or range of frames to extract
-            (INCLUSIVE), examples:
-                "0", "0:", ":500", "10:50", "1,40,65,100"
-            Defaults to "all" -> extracts all frames
-        
-        - prefix (opt, str): the prefix name for extracted PDBs.
-            Defailts to "_"
+    These parameters concern data representation and are considered
+    of highest importance because their incorrect use can mislead
+    data analysis and consequent conclusions.
+    
+    x_data : interable
+        Container of the X axis data. Should be accepted
+        by matplotlib.
+    
+    y_data : np.ndarray, shape=(N, M)
+        Container of the Y axis data.
+        Where N is the number of chains (data series), and
+        M the data for each series (RMSDs of a given chain)
+    
+    labels : str, optional
+        The chain labels to represent in plot legend.
+        Defauts to: "no labels provided".
+    
+    fig_name : str, optional
+        The file name with which the plot figure will be saved
+        in disk. Defaults to rmsd_individual_chains_one_subplot.pdf.
+        You can change the file type by specifying its extention in
+        the file name.
+    
+    Plot Style Parameters
+    ---------------------
+    
+    Plot style parameters concern only plot style, i.e., colors, shapes,
+    fonts, etc... and do not distort the actual data. The large number
+    of style parameters available renders unpractical their complete
+    description in this docstring. Parameter names are self-explanatory
+    and are listed in the function definition as represented by
+    help() called on this function.
 ```
-#### save_traj
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+### rmsd_combined_chains
+[Go to Index](#Index)
 ```
-Python Library Documentation: function save_traj in module export
+Python Library Documentation: function rmsd_combined_chains in module plot
 
-save_traj(traj, *args, file_name='traj_output.dcd', overwrite=True, **kwargs)
-    Saves trajectory to <file_name>.
-    Trajectory format is given by extension name.
+rmsd_combined_chains(x_data, y_data, *, label='No labels provided', suptitle='Combined Chain RMSDs', x_label='Frame Number', y_label='RMSDs', color='blue', alpha=0.7, grid=True, grid_color='lightgrey', grid_ls='-', grid_lw=1, grid_alpha=0.5, legend=True, legend_fs=6, legend_loc=4, fig_name='plot_rmsd_combined.pdf', **kwargs)
+    Plots a single plot with the combined RMSD.
     
-    Uses mdtraj.Trajectory.save()
+    Data Relevant Parameters
+    ----------
     
-    Parameters:
+    These parameters concern data representation and are considered
+    of highest importance because their incorrect use can mislead
+    data analysis and consequent conclusions.
     
-        - file_name (str): name of the output trajectory file.
-        
-        - overwrite (bool): if file_name already exists, overwrites it.
+    x_data : interable of numbers
+        Container of the X axis data. Should be accepted
+        by matplotlib.
+    
+    y_data : np.ndarray, shape=(M,)
+        Container of the Y axis data.
+        Where M is the RMSDs data for the combined chains.
+    
+    label : str, optional
+        The label to represent in plot legend.
+        Defauts to: "no labels provided".
+    
+    fig_name : str, optional
+        The file name with which the plot figure will be saved
+        in disk. Defaults to rmsd_individual_chains_one_subplot.pdf.
+        You can change the file type by specifying its extention in
+        the file name.
+    
+    Plot Style Parameters
+    ---------------------
+    
+    Plot style parameters concern only plot style, i.e., colors, shapes,
+    fonts, etc... and do not distort the actual data. The large number
+    of style parameters available renders unpractical their complete
+    description in this docstring. Parameter names are self-explanatory
+    and are listed in the function definition as represented by
+    help() called on this function.
 ```
-### read.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+### rmsd_individual_chains_one_subplot
+[Go to Index](#Index)
 ```
-Python Library Documentation: module read
+Python Library Documentation: function rmsd_individual_chains_one_subplot in module plot
+
+rmsd_individual_chains_one_subplot(x_data, y_data, *, labels='No labels provided', suptitle="Chains' RMSDs", x_label='Frame Number', y_label='RMSDs', colors=['b', 'g', 'r', 'c', 'm', 'y', 'k', 'w'], alpha=0.7, grid=True, grid_color='lightgrey', grid_ls='-', grid_lw=1, grid_alpha=0.5, legend=True, legend_fs=6, legend_loc=4, fig_name='rmsd_individual_chains_one_subplot.pdf', **kwargs)
+    Plots a single plot with the combined RMSD.
+    
+    Data Relevant Parameters
+    ----------
+    These parameters concern data representation and are considered
+    of highest importance because their incorrect use can mislead
+    data analysis and consequent conclusions.
+    
+    x_data : interable
+        Contains X axis data.
+        Should be accepted by matplotlib.
+    
+    y_data : np.ndarray, shape=(N, M)
+        Container of the Y axis data.
+        Where N is the number of chains (data series), and
+        M the data for each series (RMSDs of a given chain)
+    
+    labels : str, optional
+        The chain labels to represent in plot legend.
+        Defauts to: "no labels provided".
+    
+    fig_name : str, optional
+        The file name with which the plot figure will be saved
+        in disk. Defaults to rmsd_individual_chains_one_subplot.pdf.
+        You can change the file type by specifying its extention in
+        the file name.
+    
+    Plot Style Parameters
+    ---------------------
+    
+    Plot style parameters concern only plot style, i.e., colors, shapes,
+    fonts, etc... and do not distort the actual data. The large number
+    of style parameters available renders unpractical their complete
+    description in this docstring. Parameter names are self-explanatory
+    and are listed in the function definition as represented by
+    help() called on this function.
+```
+## produce.py
+[Go to Index](#Index)
+```
+Python Library Documentation: module produce
 
 NAME
-    read - MODULE PROVIDES FUNCTIONS TO OPEN TRAJECTORIES
+    produce
+
+FUNCTIONS
+    rmsds_combined_chains(taurentraj, calc_rmsds_combined_chains, *, export_data=False, plot_rmsd_combined_chains=False, **kwargs)
+    
+    rmsds_separated_chains(taurentraj, calc_rmsds_separated_chains, *, export_data=False, plot_rmsd_chain_per_subplot=False, plot_rmsd_individual_chains_one_subplot=False, **kwargs)
+
+DATA
+    log = <Logger produce (DEBUG)>
+```
+### rmsds_combined_chains
+[Go to Index](#Index)
+```
+Python Library Documentation: function rmsds_combined_chains in module produce
+
+rmsds_combined_chains(taurentraj, calc_rmsds_combined_chains, *, export_data=False, plot_rmsd_combined_chains=False, **kwargs)
+```
+### rmsds_separated_chains
+[Go to Index](#Index)
+```
+Python Library Documentation: function rmsds_separated_chains in module produce
+
+rmsds_separated_chains(taurentraj, calc_rmsds_separated_chains, *, export_data=False, plot_rmsd_chain_per_subplot=False, plot_rmsd_individual_chains_one_subplot=False, **kwargs)
+```
+## tauren.py
+[Go to Index](#Index)
+```
+Python Library Documentation: package tauren
+
+NAME
+    tauren - TAUREN OBJECTS
 
 DESCRIPTION
     Copyright © 2018-2019 Tauren-MD Project
@@ -271,443 +567,1247 @@ DESCRIPTION
     You should have received a copy of the GNU General Public License
     along with Tauren-MD. If not, see <http://www.gnu.org/licenses/>.
 
-FUNCTIONS
-    load_json_config(config_path)
-        Loads configuration JSON file into a collections.namedtuple()
-        
-        Parameters:
-        
-            - config_path (str): path to .json file
-        
-        Returns:
-        
-            - namedtuple() with 'typename' = 'config and 'field_names'
-                the JSON config keys.
+PACKAGE CONTENTS
+    _interface
+    core
+    load
+    logger
+    plot
+    produce
+    tauren
+
+CLASSES
+    builtins.dict(builtins.object)
+        TrajObservables
+    builtins.object
+        TaurenTraj
+            TaurenMDTraj
     
-    load_traj(traj_file, topo_file)
-        Loads MD trajectory.
-        
-        Parameters:
-        
-            - traj_file (str): trajectory file name (path)
-                Formats allowed: ".xtc", ".nc", ".trr", ".h5", ".pdb",
-                    ".binpos", ".dcd"
-            
-            - topo_file (str): topology file name (path)
-                Formats allowed: ".pdb" and ".cif"
-        
-        Returns:
-        
-            - tuple (mdtraj.Trajectory object, )
-            (http://mdtraj.org/1.9.0/api/generated/mdtraj.Trajectory.html)
+    class TaurenMDTraj(TaurenTraj)
+     |  TaurenMDTraj(trajectory, topology)
+     |  
+     |  Stores and handles trajectory data.
+     |  
+     |  Parameters
+     |  ----------
+     |  trajectory : Molecular Dynamics trajectory
+     |  
+     |  topology : topology used to initiate the trajectory
+     |      
+     |  Exceptions:
+     |      raise TypeError if trajectory is not of trajtype.type.
+     |  
+     |  Method resolution order:
+     |      TaurenMDTraj
+     |      TaurenTraj
+     |      builtins.object
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, trajectory, topology)
+     |      Initialize self.  See help(type(self)) for accurate signature.
+     |  
+     |  calc_rmsds_combined_chains(self, *, chains='all', ref_frame=0, storage_key='rmsds_combined_chains', **kwargs)
+     |      Calculates combined RMSDs for a set of chains.
+     |      
+     |      Calculated RMSDs are stored in the form of np.ndarray
+     |      in trajectory's observables attribute.
+     |      Storage key is the tuple of strings: (storage_key, chains).
+     |      
+     |      Parameters
+     |      ----------
+     |      chains : str or list of int, optional
+     |          Defaults to "all", all chains are used.
+     |          
+     |          If str type
+     |          -----------
+     |          The chains slicer identifying the chains upon which
+     |          perform the combined RMSD calculation.
+     |          
+     |          Slicer the standard Python slicing formats
+     |          BUT these are INCLUSIVE:
+     |          - "0"
+     |          - "0,1,5,100"
+     |          - "0:"
+     |          - ":500"
+     |          - "10:50"
+     |          - "10:100:2"
+     |          
+     |          If list of integers
+     |          --------------
+     |          The exact chain numbers.
+     |          
+     |      
+     |      ref_frame : int
+     |          The reference frame for the RMSD calculation.
+     |      
+     |      storage_key : str, optional
+     |          The first element of the key tuple with which the
+     |          calculated RMSD data will be stored in the trajectory's
+     |          observables' dictionary. Defaults to "rmsds_combined_chains".
+     |      
+     |      Returns
+     |      -------
+     |      key : tuple
+     |      The key with which data was stored in observables
+     |      attribute dictionary.
+     |      
+     |      Exceptions
+     |      ----------
+     |      TypeError
+     |          If chains is list of ints and list contains
+     |          other then int type elements.
+     |      
+     |      IndexError
+     |          If trajectory can not be sliced according to chains.
+     |  
+     |  calc_rmsds_separated_chains(self, *, chains='all', storage_key='rmsds_separated_chains', **kwargs)
+     |      Calculates RMSDs for each chain separately.
+     |      
+     |      Parameters
+     |      ----------
+     |      chains : str or list of int, optional
+     |          Defaults to "all", all chains are used.
+     |          
+     |          If str type
+     |          -----------
+     |          The chains slicer identifying the chains upon which
+     |          perform the combined RMSD calculation.
+     |          
+     |          Slicer the standard Python slicing formats
+     |          BUT these are INCLUSIVE:
+     |          - "0"
+     |          - "0,1,5,100"
+     |          - "0:"
+     |          - ":500"
+     |          - "10:50"
+     |          - "10:100:2"
+     |          
+     |          If list if int
+     |          --------------
+     |          The exact chain numbers.
+     |          
+     |      
+     |      ref_frame : int
+     |          The reference frame for the RMSD calculation.
+     |      
+     |      storage_key : str, optional
+     |          The first element of the key tuple with which the
+     |          calculated RMSD data will be stored in the trajectory's
+     |          observables' dictionary. Defaults to "rmsds_separated_chains".
+     |      
+     |      Exceptions
+     |      ----------
+     |      TypeError
+     |          If chains is list of ints and list contains
+     |          other then int type elements.
+     |      
+     |      IndexError
+     |          If trajectory can not be sliced according to chains.
+     |  
+     |  export_data(self, key, file_name='table.csv', sep=',', header='')
+     |      Exports data arrays to file.
+     |  
+     |  frames2PDB(self, frames='all', prefix='_', **kwargs)
+     |      Extracts trajectory frames to PDB files using prefix name.
+     |      
+     |      Parameters
+     |      ----------
+     |      frames : str, optional
+     |          Frame or range of frames to extract.
+     |          Defaults to "all", all chains are used.
+     |          
+     |          If str type
+     |          -----------
+     |          The chains slicer identifying the chains upon which
+     |          perform the combined RMSD calculation.
+     |          
+     |          Slicer the standard Python slicing formats
+     |          BUT these are INCLUSIVE:
+     |          - "0"
+     |          - "0,1,5,100"
+     |          - "0:"
+     |          - ":500"
+     |          - "10:50"
+     |          - "10:100:2"
+     |          
+     |          If list of integers
+     |          --------------
+     |          The exact chain numbers.
+     |          
+     |      prefix  : str, optional
+     |          The prefix name for extracted PDBs.
+     |          Defaults to "_".
+     |  
+     |  get_num_of_chains(self)
+     |      Returns the number (integer) of chains in topology.
+     |  
+     |  image_molecules(self, *, anchor_molecules=None, other_molecules=None, sorted_bonds=None, make_whole=True, inplace=True)
+     |      Performs MDTraj.Trajectory.image_molecules, accepts same arguments.
+     |      
+     |      Other Parameters
+     |      ----------------
+     |      inplace : bool
+     |          Whether trajectory is modified in place or a copy
+     |          is created (returned).
+     |          Defaults to True
+     |  
+     |  reduce_equidistant(self, step=1, inplace=True)
+     |      Reduces trajectory in equidistant frames separated by
+     |      step frames.
+     |      
+     |      Parameters
+     |      ----------
+     |      step : int
+     |          The number of steps between equidistant frames.
+     |          Defaults to 1.
+     |      
+     |      inplace : bool
+     |          Whether trajectory is modified in place or a copy
+     |          is created (returned).
+     |          Defaults to True
+     |  
+     |  remove_solvent(self, *, exclude=None, inplace=True)
+     |      Removes solvent from Trajectory.
+     |      
+     |      Performs: MDTraj.Trajectory.remove_solvent()
+     |      
+     |      Parameters
+     |      ----------
+     |      exclude : list
+     |          List of solvent residue names to retain
+     |              in the new trajectory.
+     |          Defaults to None.
+     |      
+     |      inplace : bool
+     |          Whether trajectory is modified in place or a copy
+     |          is created (returned).
+     |          Defaults to True
+     |  
+     |  report(self)
+     |  
+     |  save_traj(self, file_name='traj_output.dcd', overwrite=True)
+     |      Saves trajectory to file.
+     |      
+     |      Trajectory format is given by extension name,
+     |      must be compatible with mdtraj.Trajectory.save().
+     |      
+     |      Parameters
+     |      ----------
+     |      file_name : str
+     |          Name of the output trajectory file.
+     |      
+     |      overwrite : bool
+     |          If file_name already exists, overwrites it.
+     |  
+     |  slice(self, start, stop, step=1, inplace=True)
+     |      Slices trajectory.
+     |      
+     |      Parameters
+     |      ----------
+     |      start : int
+     |          The starting frame
+     |      
+     |      stop : int
+     |          The ending frame (EXCLUDED)
+     |      
+     |      step : int, optional
+     |          Slicing step.
+     |          Defaults to 1.
+     |      
+     |      inplace : bool
+     |          Whether trajectory is modified in place or a copy
+     |          is created (returned).
+     |          Defaults to True
+     |  
+     |  slice_in_chains(self, chain_list, operator='or')
+     |      Slices the trajectory according to a list of chains.
+     |      
+     |      Parameters
+     |      ----------
+     |      chain_list : list of ints or int convertable strings
+     |          Example: [1, 4, 6, 7]
+     |      
+     |      operator : str, optional ["or", "and"], defaults "or"
+     |          The logical operator to perform slicing.
+     |          According to MDTraj.
+     |      
+     |      Returns
+     |      -------
+     |      The sliced trajectory.
+     |      
+     |      Exceptions
+     |      ----------
+     |      IndexError
+     |          If trajectory can not be sliced according to chains.
+     |  
+     |  ----------------------------------------------------------------------
+     |  Static methods defined here:
+     |  
+     |  calc_rmsds(trajectory, *, ref_frame=0, **kwargs)
+     |      Calculates trajectory RMSDs.
+     |      
+     |      Parameters
+     |      ----------
+     |      trajectory : mdtraj.Trajectory
+     |          The trajectory upon which operate.
+     |      
+     |      ref_frame : int, optional
+     |          Defaults to 0.
+     |          The reference frame for RMSDs calculation.
+     |      
+     |      Return
+     |      ------
+     |      np.ndarray : float
+     |          The calculated RMSDs.
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors inherited from TaurenTraj:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class TaurenTraj(builtins.object)
+     |  Stores and handles trajectory data.
+     |  
+     |  Parameters
+     |  ----------
+     |  trajectory : Molecular Dynamics trajectory
+     |  
+     |  topology : topology used to initiate the trajectory
+     |      
+     |  Exceptions:
+     |      raise TypeError if trajectory is not of trajtype.type.
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self)
+     |      Initialize self.  See help(type(self)) for accurate signature.
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class TrajObservables(builtins.dict)
+     |  Stores observables obtained from traj analysis.
+     |  
+     |  Method resolution order:
+     |      TrajObservables
+     |      builtins.dict
+     |      builtins.object
+     |  
+     |  Methods defined here:
+     |  
+     |  store(self, key, data)
+     |      Stored data with key.
+     |      
+     |      Warns user and ignores execution if key exists.
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+     |  
+     |  ----------------------------------------------------------------------
+     |  Methods inherited from builtins.dict:
+     |  
+     |  __contains__(self, key, /)
+     |      True if the dictionary has the specified key, else False.
+     |  
+     |  __delitem__(self, key, /)
+     |      Delete self[key].
+     |  
+     |  __eq__(self, value, /)
+     |      Return self==value.
+     |  
+     |  __ge__(self, value, /)
+     |      Return self>=value.
+     |  
+     |  __getattribute__(self, name, /)
+     |      Return getattr(self, name).
+     |  
+     |  __getitem__(...)
+     |      x.__getitem__(y) <==> x[y]
+     |  
+     |  __gt__(self, value, /)
+     |      Return self>value.
+     |  
+     |  __init__(self, /, *args, **kwargs)
+     |      Initialize self.  See help(type(self)) for accurate signature.
+     |  
+     |  __iter__(self, /)
+     |      Implement iter(self).
+     |  
+     |  __le__(self, value, /)
+     |      Return self<=value.
+     |  
+     |  __len__(self, /)
+     |      Return len(self).
+     |  
+     |  __lt__(self, value, /)
+     |      Return self<value.
+     |  
+     |  __ne__(self, value, /)
+     |      Return self!=value.
+     |  
+     |  __repr__(self, /)
+     |      Return repr(self).
+     |  
+     |  __setitem__(self, key, value, /)
+     |      Set self[key] to value.
+     |  
+     |  __sizeof__(...)
+     |      D.__sizeof__() -> size of D in memory, in bytes
+     |  
+     |  clear(...)
+     |      D.clear() -> None.  Remove all items from D.
+     |  
+     |  copy(...)
+     |      D.copy() -> a shallow copy of D
+     |  
+     |  get(self, key, default=None, /)
+     |      Return the value for key if key is in the dictionary, else default.
+     |  
+     |  items(...)
+     |      D.items() -> a set-like object providing a view on D's items
+     |  
+     |  keys(...)
+     |      D.keys() -> a set-like object providing a view on D's keys
+     |  
+     |  pop(...)
+     |      D.pop(k[,d]) -> v, remove specified key and return the corresponding value.
+     |      If key is not found, d is returned if given, otherwise KeyError is raised
+     |  
+     |  popitem(...)
+     |      D.popitem() -> (k, v), remove and return some (key, value) pair as a
+     |      2-tuple; but raise KeyError if D is empty.
+     |  
+     |  setdefault(self, key, default=None, /)
+     |      Insert key with a value of default if key is not in the dictionary.
+     |      
+     |      Return the value for key if key is in the dictionary, else default.
+     |  
+     |  update(...)
+     |      D.update([E, ]**F) -> None.  Update D from dict/iterable E and F.
+     |      If E is present and has a .keys() method, then does:  for k in E: D[k] = E[k]
+     |      If E is present and lacks a .keys() method, then does:  for k, v in E: D[k] = v
+     |      In either case, this is followed by: for k in F:  D[k] = F[k]
+     |  
+     |  values(...)
+     |      D.values() -> an object providing a view on D's values
+     |  
+     |  ----------------------------------------------------------------------
+     |  Class methods inherited from builtins.dict:
+     |  
+     |  fromkeys(iterable, value=None, /) from builtins.type
+     |      Create a new dictionary with keys from iterable and values set to value.
+     |  
+     |  ----------------------------------------------------------------------
+     |  Static methods inherited from builtins.dict:
+     |  
+     |  __new__(*args, **kwargs) from builtins.type
+     |      Create and return a new object.  See help(type) for accurate signature.
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data and other attributes inherited from builtins.dict:
+     |  
+     |  __hash__ = None
 
 DATA
-    log = <Logger read (DEBUG)>
+    log = <Logger tauren (DEBUG)>
 ```
-#### load_json_config
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+### TaurenMDTraj
+[Go to Index](#Index)
 ```
-Python Library Documentation: function load_json_config in module read
+Python Library Documentation: class TaurenMDTraj in module tauren
 
-load_json_config(config_path)
-    Loads configuration JSON file into a collections.namedtuple()
-    
-    Parameters:
-    
-        - config_path (str): path to .json file
-    
-    Returns:
-    
-        - namedtuple() with 'typename' = 'config and 'field_names'
-            the JSON config keys.
-```
-#### load_traj
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
-```
-Python Library Documentation: function load_traj in module read
-
-load_traj(traj_file, topo_file)
-    Loads MD trajectory.
-    
-    Parameters:
-    
-        - traj_file (str): trajectory file name (path)
-            Formats allowed: ".xtc", ".nc", ".trr", ".h5", ".pdb",
-                ".binpos", ".dcd"
-        
-        - topo_file (str): topology file name (path)
-            Formats allowed: ".pdb" and ".cif"
-    
-    Returns:
-    
-        - tuple (mdtraj.Trajectory object, )
-        (http://mdtraj.org/1.9.0/api/generated/mdtraj.Trajectory.html)
-```
-## calculate
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
-```
-Python Library Documentation: module __init__
-
-NAME
-    __init__
-
-DATA
-    __all__ = ['fromtraj']
-```
-### fromtraj.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
-```
-Python Library Documentation: module fromtraj
-
-NAME
-    fromtraj - Functions to calculate parameters from single trajectories.
-
-DESCRIPTION
-    Copyright © 2018-2019 Tauren-MD Project
-    
-    Contributors to this file:
-    - João M.C. Teixeira (https://github.com/joaomcteixeira)
-    
-    Tauren-MD is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
-    
-    Tauren-MD is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-    GNU General Public License for more details.
-    
-    You should have received a copy of the GNU General Public License
-    along with Tauren-MD. If not, see <http://www.gnu.org/licenses/>.
-
-FUNCTIONS
-    calc_rmsds(traj, *args, ref_frame=0, **kwargs)
-        Calculates RMSDs from trajectory.
-
-DATA
-    log = <Logger fromtraj (DEBUG)>
+class TaurenMDTraj(TaurenTraj)
+ |  TaurenMDTraj(trajectory, topology)
+ |  
+ |  Stores and handles trajectory data.
+ |  
+ |  Parameters
+ |  ----------
+ |  trajectory : Molecular Dynamics trajectory
+ |  
+ |  topology : topology used to initiate the trajectory
+ |      
+ |  Exceptions:
+ |      raise TypeError if trajectory is not of trajtype.type.
+ |  
+ |  Method resolution order:
+ |      TaurenMDTraj
+ |      TaurenTraj
+ |      builtins.object
+ |  
+ |  Methods defined here:
+ |  
+ |  __init__(self, trajectory, topology)
+ |      Initialize self.  See help(type(self)) for accurate signature.
+ |  
+ |  calc_rmsds_combined_chains(self, *, chains='all', ref_frame=0, storage_key='rmsds_combined_chains', **kwargs)
+ |      Calculates combined RMSDs for a set of chains.
+ |      
+ |      Calculated RMSDs are stored in the form of np.ndarray
+ |      in trajectory's observables attribute.
+ |      Storage key is the tuple of strings: (storage_key, chains).
+ |      
+ |      Parameters
+ |      ----------
+ |      chains : str or list of int, optional
+ |          Defaults to "all", all chains are used.
+ |          
+ |          If str type
+ |          -----------
+ |          The chains slicer identifying the chains upon which
+ |          perform the combined RMSD calculation.
+ |          
+ |          Slicer the standard Python slicing formats
+ |          BUT these are INCLUSIVE:
+ |          - "0"
+ |          - "0,1,5,100"
+ |          - "0:"
+ |          - ":500"
+ |          - "10:50"
+ |          - "10:100:2"
+ |          
+ |          If list of integers
+ |          --------------
+ |          The exact chain numbers.
+ |          
+ |      
+ |      ref_frame : int
+ |          The reference frame for the RMSD calculation.
+ |      
+ |      storage_key : str, optional
+ |          The first element of the key tuple with which the
+ |          calculated RMSD data will be stored in the trajectory's
+ |          observables' dictionary. Defaults to "rmsds_combined_chains".
+ |      
+ |      Returns
+ |      -------
+ |      key : tuple
+ |      The key with which data was stored in observables
+ |      attribute dictionary.
+ |      
+ |      Exceptions
+ |      ----------
+ |      TypeError
+ |          If chains is list of ints and list contains
+ |          other then int type elements.
+ |      
+ |      IndexError
+ |          If trajectory can not be sliced according to chains.
+ |  
+ |  calc_rmsds_separated_chains(self, *, chains='all', storage_key='rmsds_separated_chains', **kwargs)
+ |      Calculates RMSDs for each chain separately.
+ |      
+ |      Parameters
+ |      ----------
+ |      chains : str or list of int, optional
+ |          Defaults to "all", all chains are used.
+ |          
+ |          If str type
+ |          -----------
+ |          The chains slicer identifying the chains upon which
+ |          perform the combined RMSD calculation.
+ |          
+ |          Slicer the standard Python slicing formats
+ |          BUT these are INCLUSIVE:
+ |          - "0"
+ |          - "0,1,5,100"
+ |          - "0:"
+ |          - ":500"
+ |          - "10:50"
+ |          - "10:100:2"
+ |          
+ |          If list if int
+ |          --------------
+ |          The exact chain numbers.
+ |          
+ |      
+ |      ref_frame : int
+ |          The reference frame for the RMSD calculation.
+ |      
+ |      storage_key : str, optional
+ |          The first element of the key tuple with which the
+ |          calculated RMSD data will be stored in the trajectory's
+ |          observables' dictionary. Defaults to "rmsds_separated_chains".
+ |      
+ |      Exceptions
+ |      ----------
+ |      TypeError
+ |          If chains is list of ints and list contains
+ |          other then int type elements.
+ |      
+ |      IndexError
+ |          If trajectory can not be sliced according to chains.
+ |  
+ |  export_data(self, key, file_name='table.csv', sep=',', header='')
+ |      Exports data arrays to file.
+ |  
+ |  frames2PDB(self, frames='all', prefix='_', **kwargs)
+ |      Extracts trajectory frames to PDB files using prefix name.
+ |      
+ |      Parameters
+ |      ----------
+ |      frames : str, optional
+ |          Frame or range of frames to extract.
+ |          Defaults to "all", all chains are used.
+ |          
+ |          If str type
+ |          -----------
+ |          The chains slicer identifying the chains upon which
+ |          perform the combined RMSD calculation.
+ |          
+ |          Slicer the standard Python slicing formats
+ |          BUT these are INCLUSIVE:
+ |          - "0"
+ |          - "0,1,5,100"
+ |          - "0:"
+ |          - ":500"
+ |          - "10:50"
+ |          - "10:100:2"
+ |          
+ |          If list of integers
+ |          --------------
+ |          The exact chain numbers.
+ |          
+ |      prefix  : str, optional
+ |          The prefix name for extracted PDBs.
+ |          Defaults to "_".
+ |  
+ |  get_num_of_chains(self)
+ |      Returns the number (integer) of chains in topology.
+ |  
+ |  image_molecules(self, *, anchor_molecules=None, other_molecules=None, sorted_bonds=None, make_whole=True, inplace=True)
+ |      Performs MDTraj.Trajectory.image_molecules, accepts same arguments.
+ |      
+ |      Other Parameters
+ |      ----------------
+ |      inplace : bool
+ |          Whether trajectory is modified in place or a copy
+ |          is created (returned).
+ |          Defaults to True
+ |  
+ |  reduce_equidistant(self, step=1, inplace=True)
+ |      Reduces trajectory in equidistant frames separated by
+ |      step frames.
+ |      
+ |      Parameters
+ |      ----------
+ |      step : int
+ |          The number of steps between equidistant frames.
+ |          Defaults to 1.
+ |      
+ |      inplace : bool
+ |          Whether trajectory is modified in place or a copy
+ |          is created (returned).
+ |          Defaults to True
+ |  
+ |  remove_solvent(self, *, exclude=None, inplace=True)
+ |      Removes solvent from Trajectory.
+ |      
+ |      Performs: MDTraj.Trajectory.remove_solvent()
+ |      
+ |      Parameters
+ |      ----------
+ |      exclude : list
+ |          List of solvent residue names to retain
+ |              in the new trajectory.
+ |          Defaults to None.
+ |      
+ |      inplace : bool
+ |          Whether trajectory is modified in place or a copy
+ |          is created (returned).
+ |          Defaults to True
+ |  
+ |  report(self)
+ |  
+ |  save_traj(self, file_name='traj_output.dcd', overwrite=True)
+ |      Saves trajectory to file.
+ |      
+ |      Trajectory format is given by extension name,
+ |      must be compatible with mdtraj.Trajectory.save().
+ |      
+ |      Parameters
+ |      ----------
+ |      file_name : str
+ |          Name of the output trajectory file.
+ |      
+ |      overwrite : bool
+ |          If file_name already exists, overwrites it.
+ |  
+ |  slice(self, start, stop, step=1, inplace=True)
+ |      Slices trajectory.
+ |      
+ |      Parameters
+ |      ----------
+ |      start : int
+ |          The starting frame
+ |      
+ |      stop : int
+ |          The ending frame (EXCLUDED)
+ |      
+ |      step : int, optional
+ |          Slicing step.
+ |          Defaults to 1.
+ |      
+ |      inplace : bool
+ |          Whether trajectory is modified in place or a copy
+ |          is created (returned).
+ |          Defaults to True
+ |  
+ |  slice_in_chains(self, chain_list, operator='or')
+ |      Slices the trajectory according to a list of chains.
+ |      
+ |      Parameters
+ |      ----------
+ |      chain_list : list of ints or int convertable strings
+ |          Example: [1, 4, 6, 7]
+ |      
+ |      operator : str, optional ["or", "and"], defaults "or"
+ |          The logical operator to perform slicing.
+ |          According to MDTraj.
+ |      
+ |      Returns
+ |      -------
+ |      The sliced trajectory.
+ |      
+ |      Exceptions
+ |      ----------
+ |      IndexError
+ |          If trajectory can not be sliced according to chains.
+ |  
+ |  ----------------------------------------------------------------------
+ |  Static methods defined here:
+ |  
+ |  calc_rmsds(trajectory, *, ref_frame=0, **kwargs)
+ |      Calculates trajectory RMSDs.
+ |      
+ |      Parameters
+ |      ----------
+ |      trajectory : mdtraj.Trajectory
+ |          The trajectory upon which operate.
+ |      
+ |      ref_frame : int, optional
+ |          Defaults to 0.
+ |          The reference frame for RMSDs calculation.
+ |      
+ |      Return
+ |      ------
+ |      np.ndarray : float
+ |          The calculated RMSDs.
+ |  
+ |  ----------------------------------------------------------------------
+ |  Data descriptors inherited from TaurenTraj:
+ |  
+ |  __dict__
+ |      dictionary for instance variables (if defined)
+ |  
+ |  __weakref__
+ |      list of weak references to the object (if defined)
 ```
 #### calc_rmsds
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+[Go to Index](#Index)
 ```
-Python Library Documentation: function calc_rmsds in module fromtraj
+Python Library Documentation: function calc_rmsds in module tauren
 
-calc_rmsds(traj, *args, ref_frame=0, **kwargs)
-    Calculates RMSDs from trajectory.
+calc_rmsds(trajectory, *, ref_frame=0, **kwargs)
+    Calculates trajectory RMSDs.
+    
+    Parameters
+    ----------
+    trajectory : mdtraj.Trajectory
+        The trajectory upon which operate.
+    
+    ref_frame : int, optional
+        Defaults to 0.
+        The reference frame for RMSDs calculation.
+    
+    Return
+    ------
+    np.ndarray : float
+        The calculated RMSDs.
 ```
-## plot
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+#### calc_rmsds_combined_chains
+[Go to Index](#Index)
 ```
-Python Library Documentation: module __init__
+Python Library Documentation: function calc_rmsds_combined_chains in module tauren
 
-NAME
-    __init__
-
-DATA
-    __all__ = ['rmsds', 'pltcommons']
+calc_rmsds_combined_chains(self, *, chains='all', ref_frame=0, storage_key='rmsds_combined_chains', **kwargs)
+    Calculates combined RMSDs for a set of chains.
+    
+    Calculated RMSDs are stored in the form of np.ndarray
+    in trajectory's observables attribute.
+    Storage key is the tuple of strings: (storage_key, chains).
+    
+    Parameters
+    ----------
+    chains : str or list of int, optional
+        Defaults to "all", all chains are used.
+        
+        If str type
+        -----------
+        The chains slicer identifying the chains upon which
+        perform the combined RMSD calculation.
+        
+        Slicer the standard Python slicing formats
+        BUT these are INCLUSIVE:
+        - "0"
+        - "0,1,5,100"
+        - "0:"
+        - ":500"
+        - "10:50"
+        - "10:100:2"
+        
+        If list of integers
+        --------------
+        The exact chain numbers.
+        
+    
+    ref_frame : int
+        The reference frame for the RMSD calculation.
+    
+    storage_key : str, optional
+        The first element of the key tuple with which the
+        calculated RMSD data will be stored in the trajectory's
+        observables' dictionary. Defaults to "rmsds_combined_chains".
+    
+    Returns
+    -------
+    key : tuple
+    The key with which data was stored in observables
+    attribute dictionary.
+    
+    Exceptions
+    ----------
+    TypeError
+        If chains is list of ints and list contains
+        other then int type elements.
+    
+    IndexError
+        If trajectory can not be sliced according to chains.
 ```
-### rmsds.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+#### calc_rmsds_separated_chains
+[Go to Index](#Index)
 ```
-Python Library Documentation: module rmsds
+Python Library Documentation: function calc_rmsds_separated_chains in module tauren
 
-NAME
-    rmsds - Fuctions to plot RMSDs.
-
-DESCRIPTION
-    Copyright © 2018-2019 Tauren-MD Project
+calc_rmsds_separated_chains(self, *, chains='all', storage_key='rmsds_separated_chains', **kwargs)
+    Calculates RMSDs for each chain separately.
     
-    Contributors to this file:
-    - João M.C. Teixeira (https://github.com/joaomcteixeira)
+    Parameters
+    ----------
+    chains : str or list of int, optional
+        Defaults to "all", all chains are used.
+        
+        If str type
+        -----------
+        The chains slicer identifying the chains upon which
+        perform the combined RMSD calculation.
+        
+        Slicer the standard Python slicing formats
+        BUT these are INCLUSIVE:
+        - "0"
+        - "0,1,5,100"
+        - "0:"
+        - ":500"
+        - "10:50"
+        - "10:100:2"
+        
+        If list if int
+        --------------
+        The exact chain numbers.
+        
     
-    Tauren-MD is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
+    ref_frame : int
+        The reference frame for the RMSD calculation.
     
-    Tauren-MD is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-    GNU General Public License for more details.
+    storage_key : str, optional
+        The first element of the key tuple with which the
+        calculated RMSD data will be stored in the trajectory's
+        observables' dictionary. Defaults to "rmsds_separated_chains".
     
-    You should have received a copy of the GNU General Public License
-    along with Tauren-MD. If not, see <http://www.gnu.org/licenses/>.
-
-FUNCTIONS
-    plot_chain_per_subplot(traj, *args, chains='all', colors='None', fig_name='RMSDS_plot_chain_per_subplot.pdf', **kwargs)
-        Plots RMSD for individual chains.
-        
-        Draws a figure with one subplot for each chain.
-        
-        Parameters:
-        
-            - chains (str, opt, def: "all"): the chains to consider for
-                plotting. Accepts integer slicer: 1:, :50, 2:30:2, etc...
-            
-            - colors (str of comma separated values): "blue,red,green".
-            
-            - fig_name (str, opt, def: "RMSDS_plot_combined.pdf"): the
-                name of the output figure.
+    Exceptions
+    ----------
+    TypeError
+        If chains is list of ints and list contains
+        other then int type elements.
     
-    plot_chains_single_subplot(traj, *args, chains='all', fig_name='RMSDS_plot_chains_single_subplot.pdf', colors='None', **kwargs)
-        Plots the RMSDs of the selected chains in a single subplot.
-        
-        Parameters:
-        
-            - chains (str, opt, def: "all"): the chains to consider for
-                plotting. Accepts integer slicer: 1:, :50, 2:30:2, etc...
-            
-            - colors (str of comma separated values): "blue,red,green".
-            
-            - fig_name (str, opt, def: "RMSDS_plot_combined.pdf"): the
-                name of the output figure.
-    
-    plot_combined(traj, *args, color='blue', chains='all', fig_name='RMSDS_plot_combined.pdf', **kwargs)
-        Plots a single plot with the combined RMSD for all chains.
-        
-        Parameters:
-        
-            - color (str, opt): plot color
-            
-            - chains (str, opt, def: "all"): the chains to consider for
-                plotting. Accepts integer slicer: 1:, :50, 2:30:2, etc...
-            
-            - fig_name (str, opt, def: "RMSDS_plot_combined.pdf"): the
-                name of the output figure.
-
-DATA
-    log = <Logger rmsds (DEBUG)>
+    IndexError
+        If trajectory can not be sliced according to chains.
 ```
-#### plot_chain_per_subplot
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+#### export_data
+[Go to Index](#Index)
 ```
-Python Library Documentation: function plot_chain_per_subplot in module rmsds
+Python Library Documentation: function export_data in module tauren
 
-plot_chain_per_subplot(traj, *args, chains='all', colors='None', fig_name='RMSDS_plot_chain_per_subplot.pdf', **kwargs)
-    Plots RMSD for individual chains.
-    
-    Draws a figure with one subplot for each chain.
-    
-    Parameters:
-    
-        - chains (str, opt, def: "all"): the chains to consider for
-            plotting. Accepts integer slicer: 1:, :50, 2:30:2, etc...
-        
-        - colors (str of comma separated values): "blue,red,green".
-        
-        - fig_name (str, opt, def: "RMSDS_plot_combined.pdf"): the
-            name of the output figure.
+export_data(self, key, file_name='table.csv', sep=',', header='')
+    Exports data arrays to file.
 ```
-#### plot_chains_single_subplot
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+#### frames2PDB
+[Go to Index](#Index)
 ```
-Python Library Documentation: function plot_chains_single_subplot in module rmsds
+Python Library Documentation: function frames2PDB in module tauren
 
-plot_chains_single_subplot(traj, *args, chains='all', fig_name='RMSDS_plot_chains_single_subplot.pdf', colors='None', **kwargs)
-    Plots the RMSDs of the selected chains in a single subplot.
+frames2PDB(self, frames='all', prefix='_', **kwargs)
+    Extracts trajectory frames to PDB files using prefix name.
     
-    Parameters:
-    
-        - chains (str, opt, def: "all"): the chains to consider for
-            plotting. Accepts integer slicer: 1:, :50, 2:30:2, etc...
+    Parameters
+    ----------
+    frames : str, optional
+        Frame or range of frames to extract.
+        Defaults to "all", all chains are used.
         
-        - colors (str of comma separated values): "blue,red,green".
+        If str type
+        -----------
+        The chains slicer identifying the chains upon which
+        perform the combined RMSD calculation.
         
-        - fig_name (str, opt, def: "RMSDS_plot_combined.pdf"): the
-            name of the output figure.
+        Slicer the standard Python slicing formats
+        BUT these are INCLUSIVE:
+        - "0"
+        - "0,1,5,100"
+        - "0:"
+        - ":500"
+        - "10:50"
+        - "10:100:2"
+        
+        If list of integers
+        --------------
+        The exact chain numbers.
+        
+    prefix  : str, optional
+        The prefix name for extracted PDBs.
+        Defaults to "_".
 ```
-#### plot_combined
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+#### get_num_of_chains
+[Go to Index](#Index)
 ```
-Python Library Documentation: function plot_combined in module rmsds
+Python Library Documentation: function get_num_of_chains in module tauren
 
-plot_combined(traj, *args, color='blue', chains='all', fig_name='RMSDS_plot_combined.pdf', **kwargs)
-    Plots a single plot with the combined RMSD for all chains.
-    
-    Parameters:
-    
-        - color (str, opt): plot color
-        
-        - chains (str, opt, def: "all"): the chains to consider for
-            plotting. Accepts integer slicer: 1:, :50, 2:30:2, etc...
-        
-        - fig_name (str, opt, def: "RMSDS_plot_combined.pdf"): the
-            name of the output figure.
+get_num_of_chains(self)
+    Returns the number (integer) of chains in topology.
 ```
-## interface
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+#### image_molecules
+[Go to Index](#Index)
 ```
-Python Library Documentation: module __init__
+Python Library Documentation: function image_molecules in module tauren
 
-NAME
-    __init__
-
-DATA
-    __all__ = ['interface']
-```
-### interface.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
-```
-Python Library Documentation: module interface
-
-NAME
-    interface - CONTAINS GENERAL AND SYSTEM VARIABLES
-
-DESCRIPTION
-    Copyright © 2018-2019 Tauren-MD Project
-    
-    Contributors to this file:
-    - João M.C. Teixeira (https://github.com/joaomcteixeira)
-    
-    Tauren-MD is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
-    
-    Tauren-MD is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-    GNU General Public License for more details.
-    
-    You should have received a copy of the GNU General Public License
-    along with Tauren-MD. If not, see <http://www.gnu.org/licenses/>.
-
-DATA
-    actions_dict = {'frames2PDB': <function frames2PDB>, 'plot_chain_per_s...
-    topology_types = ('.pdb', '.cif')
-    trajectory_types = ('.xtc', '.nc', '.trr', '.h5', '.pdb', '.binpos', '...
-```
-## transform
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
-```
-Python Library Documentation: module __init__
-
-NAME
-    __init__
-
-DATA
-    __all__ = ['transform']
-```
-### transform.py
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
-```
-Python Library Documentation: module transform
-
-NAME
-    transform - CONTAINS FUNCTIONS TO REDUCE TRAJECTORIES SIZE
-
-DESCRIPTION
-    Copyright © 2018-2019 Tauren-MD Project
-    
-    Contributors to this file:
-    - João M.C. Teixeira (https://github.com/joaomcteixeira)
-    
-    Tauren-MD is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
-    
-    Tauren-MD is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-    GNU General Public License for more details.
-    
-    You should have received a copy of the GNU General Public License
-    along with Tauren-MD. If not, see <http://www.gnu.org/licenses/>.
-
-FUNCTIONS
-    mdtraj_image_molecules(traj, *args, anchor_molecules=None, other_molecules=None, sorted_bonds=None, make_whole=True, **kwargs)
-        Performs MDTraj.Trajectory.image_molecules, accepts same arguments.
-        
-        Returns:
-        
-            - modified trajectory
-    
-    reduce_equidistant(traj, *args, step=1, **kwargs)
-        Reduces trajectory in equidistant frames separated by
-        <step> frames.
-        
-        Parameters:
-        
-            - traj (MDTraj.Trajectory): the trajectory to modify
-            
-            - step (int): the number of steps between
-            equidistant frames. Defaults to 1.
-        
-        Returns:
-        
-            - modified trajectory (MDTraj.Trajectory)
-    
-    remove_solvent(traj, *args, exclude=None, **kwargs)
-        Removes solvent from Trajectory.
-        
-        Performs: MDTraj.Trajectory.remove_solvent()
-        
-        Parameters:
-        
-            - traj (MDTraj.Trajectory)
-            
-            - exclude: List of solvent residue names to retain
-                in the new trajectory.
-        
-        Returns:
-            
-            - solventless trajectory (MDTraj.Trajectory)
-
-DATA
-    log = <Logger transform (DEBUG)>
-```
-#### mdtraj_image_molecules
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
-```
-Python Library Documentation: function mdtraj_image_molecules in module transform
-
-mdtraj_image_molecules(traj, *args, anchor_molecules=None, other_molecules=None, sorted_bonds=None, make_whole=True, **kwargs)
+image_molecules(self, *, anchor_molecules=None, other_molecules=None, sorted_bonds=None, make_whole=True, inplace=True)
     Performs MDTraj.Trajectory.image_molecules, accepts same arguments.
     
-    Returns:
-    
-        - modified trajectory
+    Other Parameters
+    ----------------
+    inplace : bool
+        Whether trajectory is modified in place or a copy
+        is created (returned).
+        Defaults to True
 ```
 #### reduce_equidistant
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+[Go to Index](#Index)
 ```
-Python Library Documentation: function reduce_equidistant in module transform
+Python Library Documentation: function reduce_equidistant in module tauren
 
-reduce_equidistant(traj, *args, step=1, **kwargs)
+reduce_equidistant(self, step=1, inplace=True)
     Reduces trajectory in equidistant frames separated by
-    <step> frames.
+    step frames.
     
-    Parameters:
+    Parameters
+    ----------
+    step : int
+        The number of steps between equidistant frames.
+        Defaults to 1.
     
-        - traj (MDTraj.Trajectory): the trajectory to modify
-        
-        - step (int): the number of steps between
-        equidistant frames. Defaults to 1.
-    
-    Returns:
-    
-        - modified trajectory (MDTraj.Trajectory)
+    inplace : bool
+        Whether trajectory is modified in place or a copy
+        is created (returned).
+        Defaults to True
 ```
 #### remove_solvent
-[Go to Index](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation#Index)
+[Go to Index](#Index)
 ```
-Python Library Documentation: function remove_solvent in module transform
+Python Library Documentation: function remove_solvent in module tauren
 
-remove_solvent(traj, *args, exclude=None, **kwargs)
+remove_solvent(self, *, exclude=None, inplace=True)
     Removes solvent from Trajectory.
     
     Performs: MDTraj.Trajectory.remove_solvent()
     
-    Parameters:
-    
-        - traj (MDTraj.Trajectory)
-        
-        - exclude: List of solvent residue names to retain
+    Parameters
+    ----------
+    exclude : list
+        List of solvent residue names to retain
             in the new trajectory.
+        Defaults to None.
     
-    Returns:
-        
-        - solventless trajectory (MDTraj.Trajectory)
+    inplace : bool
+        Whether trajectory is modified in place or a copy
+        is created (returned).
+        Defaults to True
+```
+#### report
+[Go to Index](#Index)
+```
+Python Library Documentation: function report in module tauren
+
+report(self)
+```
+#### save_traj
+[Go to Index](#Index)
+```
+Python Library Documentation: function save_traj in module tauren
+
+save_traj(self, file_name='traj_output.dcd', overwrite=True)
+    Saves trajectory to file.
+    
+    Trajectory format is given by extension name,
+    must be compatible with mdtraj.Trajectory.save().
+    
+    Parameters
+    ----------
+    file_name : str
+        Name of the output trajectory file.
+    
+    overwrite : bool
+        If file_name already exists, overwrites it.
+```
+#### slice
+[Go to Index](#Index)
+```
+Python Library Documentation: function slice in module tauren
+
+slice(self, start, stop, step=1, inplace=True)
+    Slices trajectory.
+    
+    Parameters
+    ----------
+    start : int
+        The starting frame
+    
+    stop : int
+        The ending frame (EXCLUDED)
+    
+    step : int, optional
+        Slicing step.
+        Defaults to 1.
+    
+    inplace : bool
+        Whether trajectory is modified in place or a copy
+        is created (returned).
+        Defaults to True
+```
+#### slice_in_chains
+[Go to Index](#Index)
+```
+Python Library Documentation: function slice_in_chains in module tauren
+
+slice_in_chains(self, chain_list, operator='or')
+    Slices the trajectory according to a list of chains.
+    
+    Parameters
+    ----------
+    chain_list : list of ints or int convertable strings
+        Example: [1, 4, 6, 7]
+    
+    operator : str, optional ["or", "and"], defaults "or"
+        The logical operator to perform slicing.
+        According to MDTraj.
+    
+    Returns
+    -------
+    The sliced trajectory.
+    
+    Exceptions
+    ----------
+    IndexError
+        If trajectory can not be sliced according to chains.
+```
+### TaurenTraj
+[Go to Index](#Index)
+```
+Python Library Documentation: class TaurenTraj in module tauren
+
+class TaurenTraj(builtins.object)
+ |  Stores and handles trajectory data.
+ |  
+ |  Parameters
+ |  ----------
+ |  trajectory : Molecular Dynamics trajectory
+ |  
+ |  topology : topology used to initiate the trajectory
+ |      
+ |  Exceptions:
+ |      raise TypeError if trajectory is not of trajtype.type.
+ |  
+ |  Methods defined here:
+ |  
+ |  __init__(self)
+ |      Initialize self.  See help(type(self)) for accurate signature.
+ |  
+ |  ----------------------------------------------------------------------
+ |  Data descriptors defined here:
+ |  
+ |  __dict__
+ |      dictionary for instance variables (if defined)
+ |  
+ |  __weakref__
+ |      list of weak references to the object (if defined)
+```
+### TrajObservables
+[Go to Index](#Index)
+```
+Python Library Documentation: class TrajObservables in module tauren
+
+class TrajObservables(builtins.dict)
+ |  Stores observables obtained from traj analysis.
+ |  
+ |  Method resolution order:
+ |      TrajObservables
+ |      builtins.dict
+ |      builtins.object
+ |  
+ |  Methods defined here:
+ |  
+ |  store(self, key, data)
+ |      Stored data with key.
+ |      
+ |      Warns user and ignores execution if key exists.
+ |  
+ |  ----------------------------------------------------------------------
+ |  Data descriptors defined here:
+ |  
+ |  __dict__
+ |      dictionary for instance variables (if defined)
+ |  
+ |  __weakref__
+ |      list of weak references to the object (if defined)
+ |  
+ |  ----------------------------------------------------------------------
+ |  Methods inherited from builtins.dict:
+ |  
+ |  __contains__(self, key, /)
+ |      True if the dictionary has the specified key, else False.
+ |  
+ |  __delitem__(self, key, /)
+ |      Delete self[key].
+ |  
+ |  __eq__(self, value, /)
+ |      Return self==value.
+ |  
+ |  __ge__(self, value, /)
+ |      Return self>=value.
+ |  
+ |  __getattribute__(self, name, /)
+ |      Return getattr(self, name).
+ |  
+ |  __getitem__(...)
+ |      x.__getitem__(y) <==> x[y]
+ |  
+ |  __gt__(self, value, /)
+ |      Return self>value.
+ |  
+ |  __init__(self, /, *args, **kwargs)
+ |      Initialize self.  See help(type(self)) for accurate signature.
+ |  
+ |  __iter__(self, /)
+ |      Implement iter(self).
+ |  
+ |  __le__(self, value, /)
+ |      Return self<=value.
+ |  
+ |  __len__(self, /)
+ |      Return len(self).
+ |  
+ |  __lt__(self, value, /)
+ |      Return self<value.
+ |  
+ |  __ne__(self, value, /)
+ |      Return self!=value.
+ |  
+ |  __repr__(self, /)
+ |      Return repr(self).
+ |  
+ |  __setitem__(self, key, value, /)
+ |      Set self[key] to value.
+ |  
+ |  __sizeof__(...)
+ |      D.__sizeof__() -> size of D in memory, in bytes
+ |  
+ |  clear(...)
+ |      D.clear() -> None.  Remove all items from D.
+ |  
+ |  copy(...)
+ |      D.copy() -> a shallow copy of D
+ |  
+ |  get(self, key, default=None, /)
+ |      Return the value for key if key is in the dictionary, else default.
+ |  
+ |  items(...)
+ |      D.items() -> a set-like object providing a view on D's items
+ |  
+ |  keys(...)
+ |      D.keys() -> a set-like object providing a view on D's keys
+ |  
+ |  pop(...)
+ |      D.pop(k[,d]) -> v, remove specified key and return the corresponding value.
+ |      If key is not found, d is returned if given, otherwise KeyError is raised
+ |  
+ |  popitem(...)
+ |      D.popitem() -> (k, v), remove and return some (key, value) pair as a
+ |      2-tuple; but raise KeyError if D is empty.
+ |  
+ |  setdefault(self, key, default=None, /)
+ |      Insert key with a value of default if key is not in the dictionary.
+ |      
+ |      Return the value for key if key is in the dictionary, else default.
+ |  
+ |  update(...)
+ |      D.update([E, ]**F) -> None.  Update D from dict/iterable E and F.
+ |      If E is present and has a .keys() method, then does:  for k in E: D[k] = E[k]
+ |      If E is present and lacks a .keys() method, then does:  for k, v in E: D[k] = v
+ |      In either case, this is followed by: for k in F:  D[k] = F[k]
+ |  
+ |  values(...)
+ |      D.values() -> an object providing a view on D's values
+ |  
+ |  ----------------------------------------------------------------------
+ |  Class methods inherited from builtins.dict:
+ |  
+ |  fromkeys(iterable, value=None, /) from builtins.type
+ |      Create a new dictionary with keys from iterable and values set to value.
+ |  
+ |  ----------------------------------------------------------------------
+ |  Static methods inherited from builtins.dict:
+ |  
+ |  __new__(*args, **kwargs) from builtins.type
+ |      Create and return a new object.  See help(type) for accurate signature.
+ |  
+ |  ----------------------------------------------------------------------
+ |  Data and other attributes inherited from builtins.dict:
+ |  
+ |  __hash__ = None
+```
+#### store
+[Go to Index](#Index)
+```
+Python Library Documentation: function store in module tauren
+
+store(self, key, data)
+    Stored data with key.
+    
+    Warns user and ignores execution if key exists.
 ```

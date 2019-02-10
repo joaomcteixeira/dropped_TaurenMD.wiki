@@ -1,5 +1,5 @@
 ```
-Updated to version: 2.1.0
+Updated to version: 0.4
 ```
 
 Welcome to the Tauren-MD Documentation!
