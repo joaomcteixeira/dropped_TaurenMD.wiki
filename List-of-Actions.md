@@ -1,5 +1,5 @@
 ```
-Updated to version: 0.3
+Updated to version: 0.4
 ```
 
 This page gathers the list of all user configurable actions in Tauren-MD.  
