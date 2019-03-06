@@ -1,3 +1,3 @@
 # Hello
 
-Testing side bar..
+[README](https://github.com/joaomcteixeira/Tauren-MD/blob/master/README.md)
