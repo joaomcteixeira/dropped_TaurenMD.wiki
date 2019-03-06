@@ -1,13 +1,11 @@
-```
-Updated to version: 0.4
-```
+Welcome to the Tauren-MD GitHub Wikipage
 
-Welcome to the Tauren-MD Documentation!
-
-1. [README](https://github.com/joaomcteixeira/Tauren-MD/blob/master/README.md)
-1. [VISION](https://github.com/joaomcteixeira/Tauren-MD/blob/master/VISION.md)
+1. [Project webpage](https://joaomcteixeira.github.io/Tauren-MD/taurenhtml/html/index.html#)
+  1. here you will find the most updated information about Tauren-MD, including:
+    1. project description
+    1. tutorials
+    1. full documentation
+1. [Tauren-MD README file](https://github.com/joaomcteixeira/Tauren-MD/blob/master/README.md)
+1. [Project's VISION](https://github.com/joaomcteixeira/Tauren-MD/blob/master/VISION.md)
 1. [Change Log](https://github.com/joaomcteixeira/Tauren-MD/blob/master/CHANGE_LOG.md)
-1. [Tauren-MD Modules' Documentation](https://github.com/joaomcteixeira/Tauren-MD/wiki/Modules-Documentation)
-1. [User interface](https://github.com/joaomcteixeira/Tauren-MD/wiki/User-Interface)
-    1. [List of Tauren-MD actions](https://github.com/joaomcteixeira/Tauren-MD/wiki/List-of-Actions)
 1. [LICENSE](https://github.com/joaomcteixeira/Tauren-MD/blob/master/LICENSE)
